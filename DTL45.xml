@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="Cache" version="25">
+<Document name="DTL45.DTL">
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='2.5:ADT_A01' targetDocType='2.5:ADT_A06' create='new' language='objectscript' >
+<group expanded='false' >
+<annotation>*** MSH - Message Header ***</annotation>
+<assign value='"ADT"' property='target.{MSH:MessageType.MessageCode}' action='set' />
+<assign value='"A06"' property='target.{MSH:MessageType.TriggerEvent}' action='set' />
+<assign value='"ADT_A06"' property='target.{MSH:MessageType.MessageStructure}' action='set' />
+<assign value='"DTLAI"' property='target.{MSH:SendingApplication.NamespaceID}' action='set' />
+<assign value='"DTLAI"' property='target.{MSH:SendingFacility.NamespaceID}' action='set' />
+<assign value='source.{MSH:FieldSeparator}' property='target.{MSH:FieldSeparator}' action='set' />
+<assign value='source.{MSH:EncodingCharacters}' property='target.{MSH:EncodingCharacters}' action='set' />
+<assign value='source.{MSH:ReceivingApplication.NamespaceID}' property='target.{MSH:ReceivingApplication.NamespaceID}' action='set' />
+<assign value='source.{MSH:ReceivingFacility.NamespaceID}' property='target.{MSH:ReceivingFacility.NamespaceID}' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage.time}' property='target.{MSH:DateTimeOfMessage.time}' action='set' />
+<assign value='source.{MSH:Security}' property='target.{MSH:Security}' action='set' />
+<assign value='source.{MSH:MessageControlID}' property='target.{MSH:MessageControlID}' action='set' />
+<assign value='source.{MSH:ProcessingID.ProcessingID}' property='target.{MSH:ProcessingID.ProcessingID}' action='set' />
+<assign value='source.{MSH:VersionID.VersionID}' property='target.{MSH:VersionID.VersionID}' action='set' />
+<assign value='source.{MSH:SequenceNumber}' property='target.{MSH:SequenceNumber}' action='set' />
+<assign value='source.{MSH:ContinuationPointer}' property='target.{MSH:ContinuationPointer}' action='set' />
+<assign value='source.{MSH:AcceptAcknowledgmentType}' property='target.{MSH:AcceptAcknowledgmentType}' action='set' />
+<assign value='source.{MSH:ApplicationAcknowledgmentType}' property='target.{MSH:ApplicationAcknowledgmentType}' action='set' />
+<assign value='source.{MSH:CountryCode}' property='target.{MSH:CountryCode}' action='set' />
+<assign value='source.{MSH:CharacterSet()}' property='target.{MSH:CharacterSet()}' action='set' />
+<assign value='source.{MSH:PrincipalLanguageOfMessage.Identifier}' property='target.{MSH:PrincipalLanguageOfMessage.Identifier}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*** EVN - Event Type ***</annotation>
+<assign value='"A06"' property='target.{EVN:EventTypeCode}' action='set' />
+<assign value='source.{EVN:RecordedDateTime.time}' property='target.{EVN:RecordedDateTime.time}' action='set' />
+<assign value='source.{EVN:DateTimePlannedEvent.time}' property='target.{EVN:DateTimePlannedEvent.time}' action='set' />
+<assign value='source.{EVN:EventReasonCode}' property='target.{EVN:EventReasonCode}' action='set' />
+<assign value='source.{EVN:OperatorID()}' property='target.{EVN:OperatorID()}' action='set' />
+<assign value='source.{EVN:EventOccurred.time}' property='target.{EVN:EventOccurred.time}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*** PID - Patient Identification ***</annotation>
+<assign value='source.{PID:SetIDPID}' property='target.{PID:SetIDPID}' action='set' />
+<assign value='source.{PID:PatientID.IDNumber}' property='target.{PID:PatientID.IDNumber}' action='set' />
+<assign value='source.{PID:PatientIdentifierList()}' property='target.{PID:PatientIdentifierList()}' action='set' />
+<assign value='source.{PID:AlternatePatientIDPID()}' property='target.{PID:AlternatePatientIDPID()}' action='set' />
+<assign value='source.{PID:PatientName.FamilyName.Surname}' property='target.{PID:PatientName.FamilyName.Surname}' action='set' />
+<if condition='source.{PID:PatientName.GivenName} = ""' >
+<true>
+<assign value='"Julie"' property='target.{PID:PatientName.GivenName}' action='set' />
+</true>
+<false>
+<assign value='source.{PID:PatientName.GivenName}' property='target.{PID:PatientName.GivenName}' action='set' />
+</false>
+</if>
+<assign value='source.{PID:PatientName.SecondandFurtherGivenNamesorInitialsThereof}' property='target.{PID:PatientName.SecondandFurtherGivenNamesorInitialsThereof}' action='set' />
+<assign value='source.{PID:PatientName.SuffixegJRorIII}' property='target.{PID:PatientName.SuffixegJRorIII}' action='set' />
+<assign value='source.{PID:PatientName.PrefixegDR}' property='target.{PID:PatientName.PrefixegDR}' action='set' />
+<assign value='source.{PID:PatientName.DegreeegMD}' property='target.{PID:PatientName.DegreeegMD}' action='set' />
+<assign value='source.{PID:MothersMaidenName()}' property='target.{PID:MothersMaidenName()}' action='set' />
+<assign value='source.{PID:DateTimeofBirth.time}' property='target.{PID:DateTimeofBirth.time}' action='set' />
+<assign value='source.{PID:AdministrativeSex}' property='target.{PID:AdministrativeSex}' action='set' />
+<assign value='source.{PID:PatientAlias()}' property='target.{PID:PatientAlias()}' action='set' />
+<assign value='source.{PID:Race()}' property='target.{PID:Race()}' action='set' />
+<assign value='source.{PID:PatientAddress()}' property='target.{PID:PatientAddress()}' action='set' />
+<assign value='source.{PID:CountyCode}' property='target.{PID:CountyCode}' action='set' />
+<assign value='source.{PID:PhoneNumberHome()}' property='target.{PID:PhoneNumberHome()}' action='set' />
+<assign value='source.{PID:PhoneNumberBusiness()}' property='target.{PID:PhoneNumberBusiness()}' action='set' />
+<assign value='source.{PID:PrimaryLanguage.Identifier}' property='target.{PID:PrimaryLanguage.Identifier}' action='set' />
+<assign value='source.{PID:MaritalStatus.Identifier}' property='target.{PID:MaritalStatus.Identifier}' action='set' />
+<assign value='source.{PID:Religion.Identifier}' property='target.{PID:Religion.Identifier}' action='set' />
+<assign value='source.{PID:PatientAccountNumber.IDNumber}' property='target.{PID:PatientAccountNumber.IDNumber}' action='set' />
+<assign value='source.{PID:SSNNumberPatient}' property='target.{PID:SSNNumberPatient}' action='set' />
+<assign value='source.{PID:DriversLicenseNumberPatient.LicenseNumber}' property='target.{PID:DriversLicenseNumberPatient.LicenseNumber}' action='set' />
+<assign value='source.{PID:MothersIdentifier()}' property='target.{PID:MothersIdentifier()}' action='set' />
+<assign value='source.{PID:EthnicGroup()}' property='target.{PID:EthnicGroup()}' action='set' />
+<assign value='source.{PID:BirthPlace}' property='target.{PID:BirthPlace}' action='set' />
+<assign value='source.{PID:MultipleBirthIndicator}' property='target.{PID:MultipleBirthIndicator}' action='set' />
+<assign value='source.{PID:BirthOrder}' property='target.{PID:BirthOrder}' action='set' />
+<assign value='source.{PID:Citizenship()}' property='target.{PID:Citizenship()}' action='set' />
+<assign value='source.{PID:VeteransMilitaryStatus.Identifier}' property='target.{PID:VeteransMilitaryStatus.Identifier}' action='set' />
+<assign value='source.{PID:Nationality.Identifier}' property='target.{PID:Nationality.Identifier}' action='set' />
+<assign value='source.{PID:PatientDeathDateandTime.time}' property='target.{PID:PatientDeathDateandTime.time}' action='set' />
+<assign value='source.{PID:PatientDeathIndicator}' property='target.{PID:PatientDeathIndicator}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*** PV1 - Patient Visit ***</annotation>
+<assign value='source.{PV1:SetIDPV1}' property='target.{PV1:SetIDPV1}' action='set' />
+<assign value='source.{PV1:PatientClass}' property='target.{PV1:PatientClass}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.PointofCare}' property='target.{PV1:AssignedPatientLocation.PointofCare}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.Room}' property='target.{PV1:AssignedPatientLocation.Room}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.Bed}' property='target.{PV1:AssignedPatientLocation.Bed}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.Facility.NamespaceID}' property='target.{PV1:AssignedPatientLocation.Facility.NamespaceID}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.LocationStatus}' property='target.{PV1:AssignedPatientLocation.LocationStatus}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.PersonLocationType}' property='target.{PV1:AssignedPatientLocation.PersonLocationType}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.Building}' property='target.{PV1:AssignedPatientLocation.Building}' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.Floor}' property='target.{PV1:AssignedPatientLocation.Floor}' action='set' />
+<assign value='source.{PV1:AdmissionType}' property='target.{PV1:AdmissionType}' action='set' />
+<assign value='source.{PV1:PreadmitNumber.IDNumber}' property='target.{PV1:PreadmitNumber.IDNumber}' action='set' />
+<assign value='source.{PV1:PriorPatientLocation.PointofCare}' property='target.{PV1:PriorPatientLocation.PointofCare}' action='set' />
+<assign value='source.{PV1:AttendingDoctor()}' property='target.{PV1:AttendingDoctor()}' action='set' />
+<assign value='source.{PV1:ReferringDoctor()}' property='target.{PV1:ReferringDoctor()}' action='set' />
+<assign value='source.{PV1:ConsultingDoctor()}' property='target.{PV1:ConsultingDoctor()}' action='set' />
+<assign value='source.{PV1:HospitalService}' property='target.{PV1:HospitalService}' action='set' />
+<assign value='source.{PV1:TemporaryLocation.PointofCare}' property='target.{PV1:TemporaryLocation.PointofCare}' action='set' />
+<assign value='source.{PV1:PreadmitTestIndicator}' property='target.{PV1:PreadmitTestIndicator}' action='set' />
+<assign value='source.{PV1:ReadmissionIndicator}' property='target.{PV1:ReadmissionIndicator}' action='set' />
+<assign value='source.{PV1:AdmitSource}' property='target.{PV1:AdmitSource}' action='set' />
+<assign value='source.{PV1:AmbulatoryStatus()}' property='target.{PV1:AmbulatoryStatus()}' action='set' />
+<assign value='source.{PV1:VIPIndicator}' property='target.{PV1:VIPIndicator}' action='set' />
+<assign value='source.{PV1:AdmittingDoctor()}' property='target.{PV1:AdmittingDoctor()}' action='set' />
+<assign value='source.{PV1:PatientType}' property='target.{PV1:PatientType}' action='set' />
+<assign value='source.{PV1:VisitNumber.IDNumber}' property='target.{PV1:VisitNumber.IDNumber}' action='set' />
+<assign value='source.{PV1:FinancialClass()}' property='target.{PV1:FinancialClass()}' action='set' />
+<assign value='source.{PV1:ChargePriceIndicator}' property='target.{PV1:ChargePriceIndicator}' action='set' />
+<assign value='source.{PV1:CourtesyCode}' property='target.{PV1:CourtesyCode}' action='set' />
+<assign value='source.{PV1:CreditRating}' property='target.{PV1:CreditRating}' action='set' />
+<assign value='source.{PV1:ContractCode()}' property='target.{PV1:ContractCode()}' action='set' />
+<assign value='source.{PV1:ContractEffectiveDate()}' property='target.{PV1:ContractEffectiveDate()}' action='set' />
+<assign value='source.{PV1:ContractAmount()}' property='target.{PV1:ContractAmount()}' action='set' />
+<assign value='source.{PV1:ContractPeriod()}' property='target.{PV1:ContractPeriod()}' action='set' />
+<assign value='source.{PV1:InterestCode}' property='target.{PV1:InterestCode}' action='set' />
+<assign value='source.{PV1:TransfertoBadDebtCode}' property='target.{PV1:TransfertoBadDebtCode}' action='set' />
+<assign value='source.{PV1:TransfertoBadDebtDate}' property='target.{PV1:TransfertoBadDebtDate}' action='set' />
+<assign value='source.{PV1:BadDebtAgencyCode}' property='target.{PV1:BadDebtAgencyCode}' action='set' />
+<assign value='source.{PV1:BadDebtTransferAmount}' property='target.{PV1:BadDebtTransferAmount}' action='set' />
+<assign value='source.{PV1:BadDebtRecoveryAmount}' property='target.{PV1:BadDebtRecoveryAmount}' action='set' />
+<assign value='source.{PV1:DeleteAccountIndicator}' property='target.{PV1:DeleteAccountIndicator}' action='set' />
+<assign value='source.{PV1:DeleteAccountDate}' property='target.{PV1:DeleteAccountDate}' action='set' />
+<assign value='source.{PV1:DischargeDisposition}' property='target.{PV1:DischargeDisposition}' action='set' />
+<assign value='source.{PV1:DischargedtoLocation.DischargeLocation}' property='target.{PV1:DischargedtoLocation.DischargeLocation}' action='set' />
+<assign value='source.{PV1:DietType.Identifier}' property='target.{PV1:DietType.Identifier}' action='set' />
+<assign value='source.{PV1:ServicingFacility}' property='target.{PV1:ServicingFacility}' action='set' />
+<assign value='source.{PV1:BedStatus}' property='target.{PV1:BedStatus}' action='set' />
+<assign value='source.{PV1:AccountStatus}' property='target.{PV1:AccountStatus}' action='set' />
+<assign value='source.{PV1:PendingLocation.PointofCare}' property='target.{PV1:PendingLocation.PointofCare}' action='set' />
+<assign value='source.{PV1:PriorTemporaryLocation.PointofCare}' property='target.{PV1:PriorTemporaryLocation.PointofCare}' action='set' />
+<assign value='source.{PV1:AdmitDateTime.time}' property='target.{PV1:AdmitDateTime.time}' action='set' />
+<assign value='source.{PV1:DischargeDateTime()}' property='target.{PV1:DischargeDateTime()}' action='set' />
+<assign value='source.{PV1:CurrentPatientBalance}' property='target.{PV1:CurrentPatientBalance}' action='set' />
+<assign value='source.{PV1:TotalCharges}' property='target.{PV1:TotalCharges}' action='set' />
+<assign value='source.{PV1:TotalAdjustments}' property='target.{PV1:TotalAdjustments}' action='set' />
+<assign value='source.{PV1:TotalPayments}' property='target.{PV1:TotalPayments}' action='set' />
+<assign value='source.{PV1:AlternateVisitID.IDNumber}' property='target.{PV1:AlternateVisitID.IDNumber}' action='set' />
+<assign value='source.{PV1:VisitIndicator}' property='target.{PV1:VisitIndicator}' action='set' />
+<assign value='source.{PV1:OtherHealthcareProvider()}' property='target.{PV1:OtherHealthcareProvider()}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*** AL1 - Allergy Information ***</annotation>
+<foreach property='source.{AL1()}' key='k1'>
+<assign value='source.{AL1(k1).SetIDAL1}' property='target.{AL1(k1).SetIDAL1}' action='set' />
+<assign value='source.{AL1(k1).AllergenTypeCode.Identifier}' property='target.{AL1(k1).AllergenTypeCode.Identifier}' action='set' />
+<assign value='source.{AL1(k1).AllergenCodeMnemonicDescription.Identifier}' property='target.{AL1(k1).AllergenCodeMnemonicDescription.Identifier}' action='set' />
+<assign value='source.{AL1(k1).AllergenCodeMnemonicDescription.Text}' property='target.{AL1(k1).AllergenCodeMnemonicDescription.Text}' action='set' />
+<assign value='source.{AL1(k1).AllergySeverityCode.Identifier}' property='target.{AL1(k1).AllergySeverityCode.Identifier}' action='set' />
+<assign value='source.{AL1(k1).AllergyReactionCode()}' property='target.{AL1(k1).AllergyReactionCode()}' action='set' />
+<assign value='source.{AL1(k1).IdentificationDate}' property='target.{AL1(k1).IdentificationDate}' action='set' />
+</foreach>
+</group>
+<group expanded='false' >
+<annotation>*** DG1 - Diagnosis ***</annotation>
+<foreach property='source.{DG1()}' key='k2'>
+<assign value='source.{DG1(k2).SetIDDG1}' property='target.{DG1(k2).SetIDDG1}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisCodingMethod}' property='target.{DG1(k2).DiagnosisCodingMethod}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisCodeDG1.Identifier}' property='target.{DG1(k2).DiagnosisCodeDG1.Identifier}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisCodeDG1.Text}' property='target.{DG1(k2).DiagnosisCodeDG1.Text}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisDescription}' property='target.{DG1(k2).DiagnosisDescription}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisDateTime.time}' property='target.{DG1(k2).DiagnosisDateTime.time}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisType}' property='target.{DG1(k2).DiagnosisType}' action='set' />
+<assign value='source.{DG1(k2).MajorDiagnosticCategory.Identifier}' property='target.{DG1(k2).MajorDiagnosticCategory.Identifier}' action='set' />
+<assign value='source.{DG1(k2).DiagnosticRelatedGroup.Identifier}' property='target.{DG1(k2).DiagnosticRelatedGroup.Identifier}' action='set' />
+<assign value='source.{DG1(k2).DRGApprovalIndicator}' property='target.{DG1(k2).DRGApprovalIndicator}' action='set' />
+<assign value='source.{DG1(k2).DRGGrouperReviewCode}' property='target.{DG1(k2).DRGGrouperReviewCode}' action='set' />
+<assign value='source.{DG1(k2).OutlierType.Identifier}' property='target.{DG1(k2).OutlierType.Identifier}' action='set' />
+<assign value='source.{DG1(k2).OutlierDays}' property='target.{DG1(k2).OutlierDays}' action='set' />
+<assign value='source.{DG1(k2).OutlierCost.Price}' property='target.{DG1(k2).OutlierCost.Price}' action='set' />
+<assign value='source.{DG1(k2).GrouperVersionAndType}' property='target.{DG1(k2).GrouperVersionAndType}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisPriority}' property='target.{DG1(k2).DiagnosisPriority}' action='set' />
+<assign value='source.{DG1(k2).DiagnosingClinician()}' property='target.{DG1(k2).DiagnosingClinician()}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisClassification}' property='target.{DG1(k2).DiagnosisClassification}' action='set' />
+<assign value='source.{DG1(k2).ConfidentialIndicator}' property='target.{DG1(k2).ConfidentialIndicator}' action='set' />
+<assign value='source.{DG1(k2).AttestationDateTime.time}' property='target.{DG1(k2).AttestationDateTime.time}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisIdentifier.EntityIdentifier}' property='target.{DG1(k2).DiagnosisIdentifier.EntityIdentifier}' action='set' />
+<assign value='source.{DG1(k2).DiagnosisActionCode}' property='target.{DG1(k2).DiagnosisActionCode}' action='set' />
+</foreach>
+</group>
+</transform>
+</Document>
+</Export>

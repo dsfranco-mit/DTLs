@@ -1,0 +1,24 @@
+This transform is designed to convert standard HL7 Version 2.5 ADT_A01 (Admit/visit notification) messages into HL7 Version 2.5 ADT_A06 (Change an outpatient to an inpatient) messages. The transformation maps core patient demographic and visit information from the source to the target while modifying specific message header fields and applying conditional logic to handle missing patient data.
+
+The transformation processes five key segments from the source message:
+
+1. MSH (Message Header) - The message header is copied from source to target, but with three critical overrides:
+   - SendingApplication is hardcoded to 'DTLAI'
+   - SendingFacility is hardcoded to 'DTLAI'
+   - MessageType (MSH-9) is changed to 'ADT_A06' with components: MessageCode='ADT', TriggerEvent='A06', and MessageStructure='ADT_A06'
+   All other MSH fields (FieldSeparator, EncodingCharacters, ReceivingApplication, ReceivingFacility, MessageControlID, ProcessingID, VersionID, etc.) are copied directly from source to target.
+
+2. EVN (Event Type) - The event type segment is mapped with the EventTypeCode changed to 'A06' to reflect the new message type. All other EVN fields (RecordedDateTime, DateTimePlannedEvent, EventReasonCode, OperatorID, EventOccurred) are copied from source to target.
+
+3. PID (Patient Identification) - All patient demographic fields are copied from source to target with one conditional modification:
+   - If the patient's GivenName (PID:PatientName.GivenName) is empty or missing in the source message, the target GivenName is set to the hardcoded value 'Julie'
+   - If the GivenName exists in the source, it is copied to the target as-is
+   All other PID fields including FamilyName, PatientIdentifierList, DateTimeofBirth, AdministrativeSex, PatientAddress, PhoneNumbers, Race, EthnicGroup, etc. are mapped directly.
+
+4. AL1 (Allergy Information) - This segment may repeat in HL7 messages. The transformation uses a foreach loop to iterate through all AL1 segment repetitions in the source message and maps each one to the target. For each allergy, it copies: SetID, AllergenTypeCode, AllergenCodeMnemonicDescription, AllergySeverityCode, AllergyReactionCode, and IdentificationDate. If no AL1 segments exist in the source, none will be created in the target.
+
+5. DG1 (Diagnosis) - This segment may also repeat. The transformation uses a foreach loop to iterate through all DG1 segment repetitions in the source message and maps each one to the target. For each diagnosis, it copies comprehensive diagnosis information including: SetID, DiagnosisCodingMethod, DiagnosisCode, DiagnosisDescription, DiagnosisDateTime, DiagnosisType, MajorDiagnosticCategory, DiagnosticRelatedGroup, DRG-related fields, OutlierType, GrouperVersionAndType, DiagnosisPriority, DiagnosingClinician, and various administrative fields. If no DG1 segments exist in the source, none will be created in the target.
+
+The transformation is straightforward with minimal business logic beyond the message type conversion and the patient given name default value. It preserves all data from the specified segments while adapting the message to represent an outpatient-to-inpatient status change (ADT_A06) rather than a new admission (ADT_A01).
+
+Note: The provided sample message contains a PID segment with "Doe^" indicating the FamilyName is "Doe" but the GivenName is empty. This transform would set the target GivenName to "Julie" in this case. The sample also lacks AL1 and DG1 segments, so the target message would similarly have no allergy or diagnosis information.
