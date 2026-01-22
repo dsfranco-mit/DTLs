@@ -1,0 +1,11 @@
+This transformation converts standard XML-based HL7 Version 3 QUMT_IN020030UV01 (Find Act Order Status Query) messages into a standard HL7 Version 2.5.1 SQM_S25 (Schedule query message and response) message. 
+
+The process begins by creating a new SQL_S25 message, and then maps header information, patient information, and query information.
+
+The core logic of the transformation is flat, and involves a single pass without iterating or looping. Values are directly copied from source to target fields without format changes or value lookups. The values for fields MessageCode and TriggerEvent in the MSH header are hard coded into the transformation and not pulled from the source document.
+
+A number of assign actions refer to repeating source elements without specifying a numeric subscript, which is considered best practive. For example:
+source.{controlActProcess.queryByParameter.queryByParameterPayload().effectiveTime.value().low.value}
+
+In this example queryByParameterPayload(), and value() should both contain subscripts like this:
+source.{controlActProcess.queryByParameter.queryByParameterPayload(1).effectiveTime.value(1).low.value}

@@ -1,0 +1,27 @@
+Describe what the transformation does overall
+The transformation is pulling information from a custom XML and populating an ADTA01 HL7 message, which is an admit message.
+
+Identify the source and target document types
+Source Class: EnsLib.EDI.XML.Document
+Source DocType: PRPA_IN400002UV:PRPA_IN400002UV (custom)
+Target Class: EnsLib.HL7.Message
+Target DocType: 2.5.1:ADT_A01
+
+Identify and explain the key assignments/mappings if visible
+- The MSH segment in the target is populated to include information about the message, using either paths from the source XML, such as source.{id().extension}, or constant values like "ADT" or "A01"
+- Fields in the PID segment are populated to contain identifying information about the patient, such as target.{PID:PatientID.IDNumber} in the HL7 message, which is populated by the information in source.{controlActProcess().subject().encounterEvent().subject().patient().id().item().extension} in the XML
+- Diagnosis information is put into fields in the DG1 segment in the HL7 message such as target.{DG1(k1):DiagnosisDescription}, which is populated by the information in source.{controlActProcess().subject().encounterEvent().reason(k1).observationDx().value().displayName.value}
+- Insurance information in the IN1grp is populated by information in source.{controlActProcess().subject().encounterEvent().admissionReferralSourceCode.displayName.value}
+- Event-specific information is populated in the HL7 message, such as target.{EVN:EventReasonCode} which is populated with the code in the source.{controlActProcess().subject().encounterEvent().reasonCode.item().originalText.value} path
+- Fields in the PV1 are filled, such as target.{PV1:ServicingFacility}, which is populated by the information in source.{controlActProcess().subject().encounterEvent().location().serviceDeliveryLocation().serviceProviderOrganization.id().item().extension}
+
+Describe any function calls if visible
+There are multiple calls using the GetDataByXPath function, such as ##class(HCC.Utils.Functions).GetDataByXPath(source.{controlActProcess().subject().encounterEvent().location().serviceDeliveryLocation().location.name},"//s:item/s:part/@value"), which appears to pull data using the path in an XML and a path extension
+
+Describe an conditions/loops you can refer if visible
+There is one loop which loops through all repetitions of  controlActProcess in the source, with a .subject().encounterEvent().reason() path, and for each of them, populates information in the DG1 segment in the HL7 message:
+- source.{controlActProcess().subject().encounterEvent().reason(k1).observationDx().value().displayName.value} in the source for that repetition populates target.{DG1(k1):DiagnosisDescription} in the HL7 message
+- source.{controlActProcess().subject().encounterEvent().reason(k1).observationDx().author().assignedEntity().id().item().extension} in the source for that repetition populates target.{DG1(k1):DiagnosingClinician(1).IDNumber} in the HL7 message
+
+Explicitly state when information cannot be determined from the snippet
+The exact logic of the GetDataByXPath function can not be determined

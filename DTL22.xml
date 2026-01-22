@@ -1,0 +1,16 @@
+<transform sourceClass='HEREN.PACS.MSG.reqUpdateExamStatus' targetClass='HEREN.PACS.MSG.reqEXAM101' create='new' language='objectscript' >
+<assign value='"EXAM101"' property='target.Head.TradeCode' action='set' />
+<assign value='$zdt($h,3)' property='target.Head.TradeTime' action='set' />
+<assign value='$System.Util.CreateGUID()' property='target.Head.TradeNo' action='set' />
+<assign value='"10"' property='target.Head.BranchCode' action='set' />
+<assign value='"PACS"' property='target.Head.SystemCode' action='set' />
+<assign value='source.Body.PatientClass' property='target.Body.PatientClass' action='set' />
+<assign value='$case(source.Body.PatientID,"P":"H",:source.Body.PatientID)' property='target.Body.PatientId' action='set' />
+<assign value='source.Body.VisitNo' property='target.Body.VisitNo' action='set' />
+<assign value='source.Body.OrderID' property='target.Body.OrderNo' action='set' />
+<assign value='source.Body.OrderID' property='target.Body.ExamNo' action='set' />
+<assign value='source.Body.OriExamStatus' property='target.Body.ExamStatus' action='set' />
+<assign value='source.Body.OperatorID' property='target.Body.OperatorId' action='set' />
+<assign value='source.Body.OperatorName' property='target.Body.OperatorName' action='set' />
+<assign value='source.Body.OperationTime' property='target.Body.OperationTime' action='set' />
+</transform>

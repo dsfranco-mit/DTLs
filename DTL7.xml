@@ -1,0 +1,39 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='BKIP.StatusInfo.MSG.OrderFillerStatusInfoUpdate' sourceDocType='2.4:OMP_O09' create='new' language='objectscript' >
+<assign value='source.{MSH:MessageControlID}' property='target.Head.MessageID' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage}' property='target.Head.CreationTime' action='set' />
+<assign value='source.{MSH:SendingApplication}' property='target.Head.SenderID' action='set' />
+<assign value='source.{MSH:ReceivingApplication}' property='target.Head.ReceiverID' action='set' />
+<assign value='"O"' property='target.Head.IfReceipt' action='set' />
+<assign value='source.{ORCgrp(1).ORC:DateTimeofTransaction.timeofanevent}' property='target.Body.HandleTime' action='set' />
+<assign value='source.{ORCgrp(1).ORC:DateTimeofTransaction.degreeofprecision}' property='target.Body.EffectiveTime' action='set' />
+<assign value='source.{ORCgrp(1).ORC:ActionBy().IDnumberST}' property='target.Body.HandlerNO' action='set' />
+<assign value='source.{ORCgrp(1).ORC:ActionBy().givenname}' property='target.Body.HandlerName' action='set' />
+<assign value='source.{ORCgrp(1).ORC:EnterersLocation.pointofcare}' property='target.Body.RateDeptID' action='set' />
+<assign value='source.{ORCgrp(1).ORC:EnterersLocation.Locationdescription}' property='target.Body.RateDeptName' action='set' />
+<assign value='source.{ORCgrp(1).ORC:PlacerOrderNumber.entityidentifier}' property='target.Body.OrderID' action='set' />
+<assign value='source.{ORCgrp(1).ORC:OrderingProvider().suffix}' property='target.Body.ApplyFromID' action='set' />
+<assign value='source.{ORCgrp(1).ORC:OrderControlCodeReason.identifierST}' property='target.Body.OrderType' action='set' />
+<assign value='source.{ORCgrp(1).ORC:OrderControlCodeReason.text}' property='target.Body.OrderTypeName' action='set' />
+<if condition='source.{ORCgrp().ORC:OrderControl}' >
+<false>
+<if condition='..Exists("医嘱状态转换V2",source.{ORCgrp(1).ORC:OrderStatus})' >
+<true>
+<assign value='..Lookup("医嘱状态转换V2",source.{ORCgrp(1).ORC:OrderStatus})' property='target.Body.OrderStateCode' action='set' />
+<assign value='..Lookup("医嘱状态代码",target.Body.OrderStateCode)' property='target.Body.OrderStateName' action='set' />
+</true>
+<false>
+<assign value='source.{ORCgrp(1).ORC:OrderStatus}' property='target.Body.OrderStateCode' action='set' />
+<assign value='..Lookup("医嘱状态V2",source.{ORCgrp(1).ORC:OrderStatus})' property='target.Body.OrderStateName' action='set' />
+</false>
+</if>
+</false>
+</if>
+<assign value='source.{ORCgrp(1).NTE(1):CommentType.identifierST}' property='target.Body.MuterID' action='set' />
+<assign value='source.{ORCgrp(1).NTE(1):CommentType.text}' property='target.Body.MuterCollectDate' action='set' />
+<assign value='source.{ORCgrp(1).NTE(1):CommentType.alternateidentifierST}' property='target.Body.MuterCollecterNO' action='set' />
+<assign value='source.{ORCgrp(1).NTE(1):CommentType.alternatetext}' property='target.Body.CollecterName' action='set' />
+<assign value='source.{ORCgrp(1).ORC:AdvancedBeneficiaryNoticeCod.text}' property='target.Body.OrderRevokeReasonName' action='set' />
+<assign value='source.{PIDgrp.PV1grp.PV1:SetIDPV1}' property='target.Body.InHospitalTimes' action='set' />
+<assign value='source.{PIDgrp.PID:SetIDPID}' property='target.Body.RegionID' action='set' />
+<assign value='source.{PIDgrp.PID:PatientID}' property='target.Body.PatientID' action='set' />
+</transform>

@@ -1,0 +1,22 @@
+Describe what the transformation does overall
+The transormation pulls information from an XML with a custom schema and populates fields in an ADR_A19 which is a response message that details information (usually demographic and identifying information) about a patient.
+
+Identify the source and target document types
+Source Class: EnsLib.EDI.XML.Document
+Source DocType: PRPA_IN201305UV02:PRPA_IN201305UV02 (custom xml class)
+Target Class: EnsLib.HL7.Message
+Target DocType: 2.5.1:ADR_A19
+
+Identify and explain the key assignments/mappings if visible
+- Information about the message such as ID, time, code, and message type populate fields in the MSH segment of the target message using the appropriate path in the source or constant values like "ADR" and "A19"
+- Fields in the QRD segment are mapped to their corresponding paths in the XML, such as target.{QRD:QuantityLimitedRequest.Quantity} which is populated by source.{controlActProcess().queryByParameter.initialQuantity.value} (where the request quantity is found in the XML)
+- The patient ID in the first repetition of the EVNgrp segment is pulled out from the XML and populated, then identifying patient information is pulled out from the appropriate XML path and populates the fields which identify patients in the EVNgrp, such as target.{EVNgrp().PID:PatientName(1)}, which is populated by source.{controlActProcess().queryByParameter.parameterList().livingSubjectName().value().item().part().value}
+
+Describe any function calls if visible
+##class(HCC.Utils.Functions).GetDataByXPath(source.{controlActProcess().queryByParameter.matchCriterionList.minimumDegreeMatch.value()}) uses a custom class called HCC.Utils.Functions which seems to have functions used for reading XML paths and parsing out data. This particular function seems to read the data contained in this path where the field is repeating.
+
+Describe an conditions/loops you can refer if visible
+N/A
+
+Explicitly state when information cannot be determined from the snippet
+The exact purpose of using the GetDataByXPath function, as opposed to directly using the path to access the information is unclear.

@@ -1,0 +1,13 @@
+This transformation creates an HL7 version 2 "Patient identification (PID)" segment based on schema category 2.4.
+The source of the data for the document is an IRIS data object of definition HEREN.Meta.Pat.PatBasicInfo.
+
+The SetIDPID field is assigned the value 1.
+Oher fields in the PID segment are assigned the value as stored in the source IRIS data object except for the DateTimeOfBirth which is the output of the custom function Trans2HL7DT in class HEREN.Module.TimeFunction using the source PatDOB value as input.
+
+Not all the fields in the PID segment are assigned values.
+
+The PatientID value from the source is assigned to 3 fields in the segment: PatientID.ID, PatientIdentifierList(1).ID and PatientIdentifierList(2).ID.
+
+Example of generated target document using default separators and source properties for the values:
+
+PID|1|source.PatientID|source.PatientID~source.PatientID||source.PatName^source.PatNamePinyin^source.PatAge||##class(HEREN.Module.TimeFunction).Trans2HL7DT(source.PatDOB)|source.PatSex||^source.InHos|source.MailingAddress^^^^source.PresentAddressZipcode||source.PhoneNumber^^^^^^^^source.PhoneNumberHome|^^^^^^^^source.PhoneNumberBusiness||source.MaritalStatus||source.HealthCardNo|source.IDNO|||^source.Nation

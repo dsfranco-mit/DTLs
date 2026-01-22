@@ -1,0 +1,12 @@
+This transformation creates an HL7 version 2 "Query for results of observation (QRY R02)" document based on schema category 2.5.1.
+The source of the data for the document is an existing HL7 version 3 document with a schema of "Act Status Order Query (xsd QUMT_IN020030UV01)" that is accessible via the InterSystems XML Virtual Document structure.
+
+The transformation sets the MessageControlID & DateTimeOfMessage of the output documents MSH segment from the source.
+The transformation creates only the QRD (Original-Style Query Definition) segment after the MSH segment using only the QueryID, Author ID, FirstDataCodeValue & LastDataCodeValue fields.
+
+There is a difference between the index specified for the output WhatDataCodeValueQual index between the FirstDataCodeValue and the LastDataCodeValue fields with the former being explicitly specified as 1.
+
+Example of generated target document using default separators and source properties for the values:
+
+MSH|^~\&|||||source.creationTime().value||QRY^R02|source.id().extension
+QRD||||source.controlActProcess.queryByParameter.queryByParameterPayload().actId().value().item().extension||||source.controlActProcess.queryByParameter.queryByParameterPayload().authorId.value().item().extension|||source.controlActProcess.queryByParameter.queryByParameterPayload().effectiveTime.value().low.value^source.controlActProcess.queryByParameter.queryByParameterPayload().effectiveTime.value().high.value

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26">
+<Class name="Debug.X12.GroupST.NestedCopy">
+<Super>Ens.DataTransformDTL</Super>
+<TimeCreated>65322,55228.172106</TimeCreated>
+<DependsOn>EnsLib.EDI.X12.Document</DependsOn>
+
+<Parameter name="IGNOREMISSINGSOURCE">
+<Default>1</Default>
+</Parameter>
+
+<Parameter name="REPORTERRORS">
+<Default>1</Default>
+</Parameter>
+
+<Parameter name="TREATEMPTYREPEATINGFIELDASNULL">
+<Default>0</Default>
+</Parameter>
+
+<XData name="DTL">
+<XMLNamespace>http://www.intersystems.com/dtl</XMLNamespace>
+<Data><![CDATA[
+<transform sourceClass='EnsLib.EDI.X12.Document' targetClass='EnsLib.EDI.X12.Document' sourceDocType='HIPAA_5010:Interchange:Group:834' targetDocType='HIPAA_5010:Interchange:Group:834' create='new' language='objectscript' >
+<assign value='source.{ISA}' property='target.{ISA}' action='set' />
+<foreach property='source.FunctionalGroups()' key='fg' >
+<assign value='##class(Ens.X12.FunctionSet).X12NewFunctionalGroup(target,"Group")' property='target.FunctionalGroups(fg)' action='set' />
+<assign value='source.FunctionalGroups(fg).{GS}' property='target.FunctionalGroups(fg).{GS}' action='set' />
+<foreach property='source.FunctionalGroups(fg).TransactionSets()' key='ts' >
+<assign value='##class(Ens.X12.FunctionSet).X12NewTransactionSet(target.FunctionalGroups(fg),"834")' property='target.FunctionalGroups(fg).TransactionSets(ts)' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{ST}' property='target.FunctionalGroups(fg).TransactionSets(ts).{ST}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{BGN}' property='target.FunctionalGroups(fg).TransactionSets(ts).{BGN}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{REF}' property='target.FunctionalGroups(fg).TransactionSets(ts).{REF}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{DTP()}' property='target.FunctionalGroups(fg).TransactionSets(ts).{DTP()}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{QTY()}' property='target.FunctionalGroups(fg).TransactionSets(ts).{QTY()}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{loop1000A}' property='target.FunctionalGroups(fg).TransactionSets(ts).{loop1000A}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{loop1000B}' property='target.FunctionalGroups(fg).TransactionSets(ts).{loop1000B}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{loop1000C()}' property='target.FunctionalGroups(fg).TransactionSets(ts).{loop1000C()}' action='set' />
+<assign value='source.FunctionalGroups(fg).TransactionSets(ts).{loop2000()}' property='target.FunctionalGroups(fg).TransactionSets(ts).{loop2000()}' action='set' />
+<assign value='##class(Ens.X12.FunctionSet).X12CompleteTrailerAndReturnClear(target.FunctionalGroups(fg).TransactionSets(ts),1)' property='target.FunctionalGroups(fg).TransactionSets(ts)' action='set' />
+</foreach>
+<assign value='##class(Ens.X12.FunctionSet).X12CompleteTrailerAndReturnClear(target.FunctionalGroups(fg),1)' property='target.FunctionalGroups(fg)' action='set' />
+</foreach>
+<assign value='##class(Ens.X12.FunctionSet).X12CompleteTrailerAndReturnClear(target,1)' property='tmp' action='set' />
+</transform>
+]]></Data>
+</XData>
+</Class>
+</Export>

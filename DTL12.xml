@@ -1,0 +1,25 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='BKIP.Organization.MSG.OrganizationInfoRegister' sourceDocType='2.4:PMU_B03' create='new' language='objectscript' >
+<assign value='source.{MSH:MessageControlID}' property='target.Head.MessageID' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage}' property='target.Head.CreationTime' action='set' />
+<assign value='source.{MSH:SendingApplication}' property='target.Head.SenderID' action='set' />
+<assign value='source.{MSH:ReceivingApplication}' property='target.Head.ReceiverID' action='set' />
+<assign value='"O"' property='target.Head.IfReceipt' action='set' />
+<assign value='source.{STF:HospitalService().identifierST}' property='target.Body.DeptID' action='set' />
+<assign value='source.{STF:HospitalService().text}' property='target.Body.DeptClassCode' action='set' />
+<assign value='source.{STF:HospitalService().nameofcodingsystem}' property='target.Body.DeptClassName' action='set' />
+<assign value='source.{STF:HospitalService().alternateidentifierST}' property='target.Body.DeptRoleName' action='set' />
+<assign value='source.{STF:OfficeHomeAddress()}' property='target.Body.WorkAddr' action='set' />
+<assign value='source.{STF:Phone()}' property='target.Body.WorkPhone' action='set' />
+<assign value='source.{STF:InstitutionActivationDate()}' property='target.Body.EffectiveStartTime' action='set' />
+<assign value='source.{STF:InstitutionInactivationDate()}' property='target.Body.EffectiveEndTime' action='set' />
+<assign value='source.{STF:Department().identifierST}' property='target.Body.DeptName' action='set' />
+<assign value='source.{STF:Department().text}' property='target.Body.SuperiorDeptID' action='set' />
+<assign value='source.{STF:Department().nameofcodingsystem}' property='target.Body.SuperiorDeptName' action='set' />
+<assign value='source.{STF:BackupPersonID().identifierST}' property='target.Body.AuthorID' action='set' />
+<assign value='source.{STF:BackupPersonID().text}' property='target.Body.AuthorName' action='set' />
+<assign value='source.{STF:Department().alternateidentifierST}' property='target.Body.AuthorDeptID' action='set' />
+<assign value='source.{STF:Department().alternatetext}' property='target.Body.AuthorDeptName' action='set' />
+<assign value='source.{STF:Department().nameofalternatecodingsystem}' property='target.Body.AuthorDeptContact' action='set' />
+<assign value='source.{STF:Department().alternateidentifierST}' property='target.Body.DeptID' action='set' />
+<assign value='source.{STF:Department().alternatetext}' property='target.Body.DeptName' action='set' />
+</transform>

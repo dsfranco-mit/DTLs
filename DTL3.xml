@@ -1,0 +1,45 @@
+<transform sourceClass='HEREN.PACS.MSG.reqExamOrder' targetClass='EnsLib.HL7.Message' targetDocType='HL7_HEREN_2.4:ORM_O01' create='new' language='objectscript' >
+<subtransform class='HEREN.DT.Segment.MSH.reqBase2MSH' targetObj='target.{MSH}' sourceObj='source' />
+<assign value='"ORM"' property='target.{MSH:MessageType.messagetype}' action='set' />
+<assign value='source.Body.OrderInfo.ReqAreaCode' property='target.{MSH:SendingFacility.namespaceID}' action='set' />
+<assign value='source.Body.OrderInfo.PerformedAreaCode' property='target.{MSH:ReceivingFacility.namespaceID}' action='set' />
+<assign value='"O01"' property='target.{MSH:MessageType.triggerevent}' action='set' />
+<assign value='source.Body.PatientInfo.PatientID' property='target.{PIDgrp.PID:SetIDPID}' action='set' />
+<subtransform class='HEREN.DT.Segment.PID.PatInfo2PID' targetObj='target.{PIDgrp.PID}' sourceObj='source.Body.PatientInfo' />
+<subtransform class='HEREN.DT.Segment.PV1.PatVisit2PV1' targetObj='target.{PIDgrp.PV1}' sourceObj='source.Body.PatVisitInfo' />
+<assign value='source.Body.PatVisitInfo.PrepareInpIndicator' property='target.{PIDgrp.PV1:PreadmitTestIndicator}' action='set' />
+<subtransform class='HEREN.PACS.DT.ExamOrder2ORC' targetObj='target.{ORCgrp(1).ORC}' sourceObj='source.Body.OrderInfo' />
+<assign value='"CA"' property='target.{ORCgrp(1).ORC:OrderControl}' action='set' />
+<code>
+<![CDATA[ \n set iItem=1\n]]></code>
+<foreach property='source.Body.OrderInfo.ExamItems()' key='k1' >
+<subtransform class='HEREN.PACS.DT.ExamOrderItem2OBR' targetObj='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1)}' sourceObj='source.Body.OrderInfo.ExamItems.(k1)' />
+<assign value='source.Body.OrderInfo.PerformedAreaCode' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):FillerField1}' action='set' />
+<assign value='iItem' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):SetIDOBR}' action='set' />
+<assign value='source.Body.OrderInfo.ExamNo' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):PlacerOrderNumber.entityidentifier}' action='set' />
+<assign value='source.Body.OrderInfo.BabyNo' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):RelevantClinicalInfo}' action='set' />
+<assign value='source.Body.OrderInfo.PerformedBy' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):FillerField2}' action='set' />
+<code>
+<![CDATA[ \n set iItem=iItem+1\n]]></code>
+</foreach>
+<assign value='"1"' property='target.{ORCgrp(1).OBRuniongrp.DG1(1):SetIDDG1}' action='set' />
+<assign value='$replace($replace(source.Body.OrderInfo.ClinSymp,$c(13),"\\X0D\\"),$c(10),"\\X0A\\")' property='target.{ORCgrp(1).OBRuniongrp.DG1(1):DiagnosisDescription}' action='set' />
+<assign value='"2"' property='target.{ORCgrp(1).OBRuniongrp.DG1(2):SetIDDG1}' action='set' />
+<assign value='$replace($replace(source.Body.OrderInfo.ClinDiag,$c(13),"\\X0D\\"),$c(10),"\\X0A\\")' property='target.{ORCgrp(1).OBRuniongrp.DG1(2):DiagnosisDescription}' action='set' />
+<assign value='"3"' property='target.{ORCgrp(1).OBRuniongrp.DG1(3):SetIDDG1}' action='set' />
+<assign value='$replace($replace(source.Body.OrderInfo.ExamPurpose,$c(13),"\\X0D\\"),$c(10),"\\X0A\\")' property='target.{ORCgrp(1).OBRuniongrp.DG1(3):DiagnosisDescription}' action='set' />
+<assign value='"4"' property='target.{ORCgrp(1).OBRuniongrp.DG1(4):SetIDDG1}' action='set' />
+<assign value='$replace($replace(source.Body.OrderInfo.PhysSign,$c(13),"\\X0D\\"),$c(10),"\\X0A\\")' property='target.{ORCgrp(1).OBRuniongrp.DG1(4):DiagnosisDescription}' action='set' />
+<assign value='"5"' property='target.{ORCgrp(1).OBRuniongrp.DG1(5):SetIDDG1}' action='set' />
+<assign value='$replace($replace(source.Body.OrderInfo.CheifCom,$c(13),"\\X0D\\"),$c(10),"\\X0A\\")' property='target.{ORCgrp(1).OBRuniongrp.DG1(5):DiagnosisDescription}' action='set' />
+<assign value='source.Body.OrderInfo.Costs' property='target.{ORCgrp(1).ORC:PlacerGroupNumber.entityidentifier}' action='set' />
+<assign value='source.Body.OrderInfo.RISNO' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR(k1):FillerOrderNumber.namespaceID}' action='set' />
+<assign value='source.Body.MsgSenderOrg' property='target.{ORCgrp(1).ORC:EnteringOrganization.nameofcodingsystem}' action='set' />
+<assign value='source.Body.OrderInfo.RegisterFlag' property='target.{ORCgrp(1).ORC:ResponseFlag}' action='set' />
+<assign value='##Class(HEREN.Module.TimeFunction).Trans2HL7DT(source.Body.OrderInfo.SchDateTime)' property='target.{ORCgrp().ORC:OrderEffectiveDateTime.timeofanevent}' action='set' />
+<assign value='source.Body.OrderInfo.DrugCosts' property='target.{ORCgrp(1).ORC:PlacerGroupNumber.universalID}' action='set' />
+<assign value='source.Body.OrderInfo.DrugDetail' property='target.{ORCgrp(1).ORC:FillerOrderNumber.universalIDtype}' action='set' />
+<assign value='source.Body.PatVisitInfo.NyInfo' property='target.{PIDgrp.PV1:TotalAdjustments}' action='set' />
+<assign value='source.Body.PatVisitInfo.Crill' property='target.{PIDgrp.PV1:TotalPayments}' action='set' />
+<assign value='source.Body.OrderInfo.ExamNo' property='target.{ORCgrp(1).OBRuniongrp.OBRunion.OBR:PlacerOrderNumber.entityidentifier}' action='set' />
+</transform>

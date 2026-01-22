@@ -1,0 +1,38 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:ADT_A11' targetDocType='PS:ADT_A11' create='new' language='objectscript' >
+    <group>
+        <annotation>This DTL performs mapping of ES ADT:A11,A13 to PS ADT:A11,A13</annotation>
+    </group>
+    <group expanded='false' >
+        <annotation>*****MSH*****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication}' action='set' />
+        <assign value='"OH_INC"' property='target.{MSH:SendingFacility}' action='set' />
+        <assign value='"PS"' property='target.{MSH:ReceivingApplication}' action='set' />
+        <assign value='"2.5"' property='target.{MSH:VersionID.VersionID}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****EVN*****</annotation>
+        <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****PID*****</annotation>
+        <assign value='source.{PID}' property='target.{PID}' action='set' />
+        <assign value='source.{PID:PatientIdentifierList()}' property='target.{PID:PatientID}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****PD1*****</annotation>
+        <assign value='source.{PD1}' property='target.{PD1}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****PV1*****</annotation>
+        <assign value='source.{PV1}' property='target.{PV1}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****PV2*****</annotation>
+        <assign value='source.{PV2}' property='target.{PV2}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****OBX*****</annotation>
+        <assign value='source.{OBX()}' property='target.{OBX()}' action='set' />
+    </group>
+</transform>

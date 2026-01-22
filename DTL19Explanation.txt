@@ -1,0 +1,8 @@
+This transformation creates a new HL7v2 version of a 2.3:ADT_A01.  The source document is a custom schema ES of an ADT_A01 document.
+
+The source MSH record is copied into the target MSH record with the following changes
+    - 2.3 is assigned as the VersionID
+    - If the first delimited piece of the $system call contains the string prd assign P to the target MSH:ProcessingID.ProcessingID, otherwise assign T to the MSH:ProcessingID.ProcessingID
+
+Copy the EVN, PID, NK1 (repeating), PD1, PV1, segments, unchanged into the target message
+From the IN1grp repeating group copy IN1 IN2 and only the first IN3 segments into the target message

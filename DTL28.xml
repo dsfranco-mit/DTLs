@@ -1,0 +1,13 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='2.6:ORU_R01' targetDocType='ONBASE:ORU_R01' create='new' language='objectscript' >
+    <group>
+        <annotation>***** MSH *****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingApplication.namespaceID}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingFacility.namespaceID}' action='set' />
+    </group>
+    <assign value='source.{SFT()}' property='target.{SFT()}' action='set' />
+    <assign value='source.{UAC}' property='target.{UAC}' action='set' />
+    <assign value='source.{PIDgrpgrp()}' property='target.{PIDgrpgrp()}' action='set' />
+    <assign value='source.{PIDgrpgrp().PIDgrp.PID:PatientIdentifierList().IDNumber}' property='target.{PIDgrpgrp().PIDgrp.PID:AlternatePatientIDPID()}' action='set' />
+    <assign value='source.{DSC}' property='target.{DSC}' action='set' />
+</transform>

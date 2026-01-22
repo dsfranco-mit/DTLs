@@ -1,0 +1,18 @@
+This transformation creates a new HL7v2 version of a 2.4:ADT_A02.  The source document is a custom schema ES of an ADT_A17 document.
+
+The source MSH record is copied into the target MSH record with the following changes
+    - E is assigned to the target SendingApplication
+    - A lookup is done in the Softbank Facilities table with the souce SendingFacility.NamepaceID with a Default value of "OH" if the field or table lookup are empty
+    - BLAB is assigned to the ReceivingApplication
+    - LAB is assigned to the ReceivingFacility
+    - 2.4 is assigned as the VersionID
+
+The source EVN is copied into the target EVN
+
+It appears that the custom ES:ADT_A17 has a PIDgrp and for the remaining assignments PIDgrp(2) is used from the source.
+PIDgrp(2).PID is assigned into the target PID
+PIDgrp(2).PV1 is assigned into the target PV1 with the following changes
+    - If the source PV1.AssignedPatientLocation.Bed contains a '-' then the 3rd element using the '-' delimiter will be assgned to the target AssignedPatientLocation.bed
+    - If the source PV1.AssignedPatientLocation.Bed starts with 'ED', extract the remainder of the string (after ED) and assign it to the target AssignedPatientLocation.bed
+    - If the source PV1.AssignedPatientLocation.Room contains 'POOL' the target AssignedPatientLocation.bed should be cleared.
+    - It would have been more efficient to Start with the Room condition, checked for POOL, and put the other two statements in an else condition.  With the other two conditions they should also be an if else if it starts with ED else if it contains a dash.

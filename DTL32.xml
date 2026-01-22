@@ -1,0 +1,50 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='BKIP.Provider.MSG.ProviderInfoUpdate' sourceDocType='2.4:PMU_B01' create='new' language='objectscript' >
+<assign value='source.{MSH:MessageControlID}' property='target.Head.MessageID' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage}' property='target.Head.CreationTime' action='set' />
+<assign value='source.{MSH:SendingApplication}' property='target.Head.SenderID' action='set' />
+<assign value='source.{MSH:ReceivingApplication}' property='target.Head.ReceiverID' action='set' />
+<assign value='"O"' property='target.Head.IfReceipt' action='set' />
+<assign value='source.{STF:StaffIDCode()}' property='target.Body.DoctorID' action='set' />
+<assign value='"update"' property='target.Body.StatusCode' action='set' />
+<assign value='source.{STF:DateTimeOfBirth.timeofanevent}' property='target.Body.Birthday' action='set' />
+<assign value='source.{STF:DateTimeOfBirth.degreeofprecision}' property='target.Body.BirthPlace' action='set' />
+<assign value='source.{STF:InstitutionActivationDate()}' property='target.Body.RoleStartTime' action='set' />
+<assign value='source.{STF:InstitutionInactivationDate()}' property='target.Body.RoleEndTime' action='set' />
+<assign value='source.{STF:StaffName().NameRepresentationcode}' property='target.Body.IDCardNO' action='set' />
+<assign value='source.{STF:StaffName().nametypecode}' property='target.Body.IDCardNOTypeCode' action='set' />
+<assign value='source.{STF:StaffName().suffix}' property='target.Body.IDCardNOTypeName' action='set' />
+<assign value='source.{STF:StaffName().familyname}' property='target.Body.DoctorName' action='set' />
+<assign value='source.{STF:Department().alternateidentifierST}' property='target.Body.DeptID' action='set' />
+<assign value='source.{STF:Department().alternatetext}' property='target.Body.DeptName' action='set' />
+<assign value='source.{STF:BackupPersonID().identifierST}' property='target.Body.ApplicantID' action='set' />
+<assign value='source.{STF:BackupPersonID().text}' property='target.Body.ApplicantName' action='set' />
+<assign value='source.{STF:BackupPersonID().alternateidentifierST}' property='target.Body.ApplicantDeptID' action='set' />
+<assign value='source.{STF:BackupPersonID().alternatetext}' property='target.Body.ApplicantDeptName' action='set' />
+<if condition='..Exists("专业技术职务类别代码转换V2",source.{STF:StaffType()})' >
+<true>
+<assign value='source.{STF:StaffType()}' property='target.Body.JobName' action='set' />
+<assign value='..Lookup("专业技术职务类别代码转换V2",source.{STF:StaffType()})' property='target.Body.JobCode' action='set' />
+</true>
+<false>
+<assign value='"9"' property='target.Body.JobCode' action='set' />
+<assign value='"其他"' property='target.Body.JobName' action='set' />
+</false>
+</if>
+<if condition='..Exists("专业技术职务类别代码",source.{STF:StaffType()})' >
+<true>
+<assign value='source.{STF:StaffType()}' property='target.Body.JobCode' action='set' />
+<assign value='..Lookup("专业技术职务类别代码",source.{STF:StaffType()})' property='target.Body.JobName' action='set' />
+</true>
+</if>
+<if condition='..Exists("性别转换V2",source.{STF:AdministrativeSex})' >
+<true>
+<assign value='..Lookup("性别转换V2",source.{STF:AdministrativeSex})' property='target.Body.SexCode' action='set' />
+<assign value='..Lookup("性别代码",target.Body.SexCode)' property='target.Body.SexName' action='set' />
+</true>
+<false>
+<assign value='"9"' property='target.Body.SexCode' action='set' />
+<assign value='"未说明性别"' property='target.Body.SexName' action='set' />
+</false>
+</if>
+<assign value='source.{STF:Department().nameofalternatecodingsystem}' property='target.Body.DeptContactName' action='set' />
+</transform>

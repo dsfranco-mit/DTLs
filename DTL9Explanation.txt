@@ -1,0 +1,8 @@
+This transformation creates a new HL7 version 2 "ADT - Change patient identifier list (ADT A47)" document based on a custom schema category ES based on standard version 2.6.
+The source of the data for the document is an existing HL7 version 2 ADT A47 based on custom schema category ONBASE
+
+The MSH segment is copied and then the following fields changed:
+    "E" is assigned to the SendingApplication & SendingFacility NamespaceID
+    "ONBASE" is assigned to the ReceivingApplication & ReceivingFacility NamespaceID
+
+The EVN, PID, NTE and MRG segments are copied with the only change that the AlternatePatientIDPID().IDNumber is set to be the value of the source's PatientIdentifierList().IDNumber

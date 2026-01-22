@@ -1,0 +1,30 @@
+<transform sourceClass='HEREN.HIS.MSG.resGetStaffInfo' targetClass='HEREN.PACS.MSG.resGetStaffInfo' create='new' language='objectscript' >
+<foreach property='source.Body()' key='k1' >
+<assign value='source.Body.(k1).StaffCode' property='target.Body.(k1).StaffCode' action='set' />
+<assign value='source.Body.(k1).StaffName' property='target.Body.(k1).StaffName' action='set' />
+<assign value='source.Body.(k1).LoginName' property='target.Body.(k1).LoginName' action='set' />
+<assign value='source.Body.(k1).Password' property='target.Body.(k1).Password' action='set' />
+<assign value='source.Body.(k1).StaffDeptCode' property='target.Body.(k1).StaffDeptCode' action='set' />
+<assign value='source.Body.(k1).StaffDeptName' property='target.Body.(k1).StaffDeptName' action='set' />
+<assign value='source.Body.(k1).StaffCategCode' property='target.Body.(k1).StaffCategCode' action='set' />
+<assign value='source.Body.(k1).StaffCategName' property='target.Body.(k1).StaffCategName' action='set' />
+<assign value='source.Body.(k1).InputCode' property='target.Body.(k1).InputCode' action='set' />
+<assign value='source.Body.(k1).PhoneNumber' property='target.Body.(k1).PhoneNumber' action='set' />
+<assign value='source.Body.(k1).ContactAddr' property='target.Body.(k1).ContactAddr' action='set' />
+<assign value='source.Body.(k1).TechnicalPostCode' property='target.Body.(k1).TechnicalPostCode' action='set' />
+<assign value='source.Body.(k1).TechnicalPostName' property='target.Body.(k1).TechnicalPostName' action='set' />
+<assign value='source.Body.(k1).TitleLevelCode' property='target.Body.(k1).TitleLevelCode' action='set' />
+<assign value='source.Body.(k1).TitleLevelName' property='target.Body.(k1).TitleLevelName' action='set' />
+<assign value='source.Body.(k1).StaffDesc' property='target.Body.(k1).StaffDesc' action='set' />
+<assign value='source.Body.(k1).SubordinateCampus' property='target.Body.(k1).SubordinateCampus' action='set' />
+<assign value='source.Body.(k1).OfficePhone' property='target.Body.(k1).OfficePhone' action='set' />
+<assign value='source.Body.(k1).OfficeAddr' property='target.Body.(k1).OfficeAddr' action='set' />
+<assign value='source.Body.(k1).Email' property='target.Body.(k1).Email' action='set' />
+<assign value='source.Body.(k1).EntryTime' property='target.Body.(k1).EntryTime' action='set' />
+<assign value='source.Body.(k1).DocumentTime' property='target.Body.(k1).DocumentTime' action='set' />
+<assign value='source.Body.(k1).DisarmTime' property='target.Body.(k1).DisarmTime' action='set' />
+<assign value='source.Body.(k1).DisarmReason' property='target.Body.(k1).DisarmReason' action='set' />
+<assign value='source.Body.(k1).InvalidFlag' property='target.Body.(k1).InvalidFlag' action='set' />
+</foreach>
+<assign value='source.Head' property='target.Head' action='set' />
+</transform>

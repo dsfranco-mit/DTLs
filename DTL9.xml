@@ -1,0 +1,16 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:ADT_A47' targetDocType='ONBASE:ADT_A47' create='new' language='objectscript' >
+    <group expanded='false' >
+        <annotation>***** MSH *****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication.NamespaceID}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingFacility.NamespaceID}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingApplication.NamespaceID}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingFacility.NamespaceID}' action='set' />
+        <assign value='"2.6"' property='target.{MSH:VersionID.VersionID}' action='set' />
+    </group>
+    <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    <assign value='source.{PID}' property='target.{PID}' action='set' />
+    <assign value='source.{PID:PatientIdentifierList().IDNumber}' property='target.{PID:AlternatePatientIDPID().IDNumber}' action='set' />
+    <assign value='source.{NTE}' property='target.{NTE}' action='set' />
+    <assign value='source.{MRG}' property='target.{MRG}' action='set' />
+</transform>

@@ -1,0 +1,28 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ESuper:ADT_A12' targetDocType='OC:ADT_A12' create='new' language='objectscript' >
+    <group>
+        <annotation>This DTL performs mapping of E ADT A11, A12, A13 and A38 messages to OC ADT messages</annotation>
+    </group>
+    <group expanded='false' >
+        <annotation>***** MSH *****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"OC"' property='target.{MSH:ReceivingApplication.NamespaceID}' action='set' />
+        <assign value='"2.5"' property='target.{MSH:VersionID}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***** EVN *****</annotation>
+        <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***** PID *****</annotation>
+        <assign value='source.{PID}' property='target.{PID}' action='set' />
+        <assign value='source.{PV1:VisitNumber}' property='target.{PID:PatientAccountNumber}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***** PV1 *****</annotation>
+        <assign value='source.{PV1}' property='target.{PV1}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***** OBX *****</annotation>
+        <assign value='source.{OBX()}' property='target.{OBX()}' action='set' />
+    </group>
+</transform>

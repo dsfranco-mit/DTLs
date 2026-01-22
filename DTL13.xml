@@ -1,0 +1,27 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='OnBase:MDM_T11' targetDocType='OnBaseE:MDM_T11' create='new' language='objectscript' >
+    <group>
+        <annotation>***** MSH *****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication.namespaceID}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingFacility.namespaceID}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingApplication.namespaceID}' action='set' />
+        <assign value='"ONBASE"' property='target.{MSH:ReceivingFacility.namespaceID}' action='set' />
+        <assign value='"2.3.1"' property='target.{MSH:VersionID.versionID}' action='set' />
+    </group>
+    <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    <group expanded='false' >
+        <annotation>***** PID *****</annotation>
+        <assign value='source.{PID}' property='target.{PID}' action='set' />
+        <assign value='source.{PID:PatientIdentifierList().ID}' property='target.{PID:AlternatePatientIDPID()}' action='set' />
+    </group>
+    <assign value='source.{PV1}' property='target.{PV1}' action='set' />
+    <group expanded='false' >
+        <annotation>***** TXA *****</annotation>
+        <assign value='source.{TXA}' property='target.{TXA}' action='set' />
+        <assign value='"1"' property='target.{TXA:SetIDTXA}' action='set' />
+        <assign value='"DI"' property='target.{TXA:DocumentCompletionStatus}' action='set' />
+    </group>
+    <assign value='source.{OBX}' property='target.{OBX}' action='set' />
+    <assign value='"RP"' property='target.{OBX:ValueType}' action='set' />
+    <assign value='source.{NTE}' property='target.{NTE}' action='set' />
+</transform>

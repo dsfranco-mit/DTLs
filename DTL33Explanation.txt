@@ -1,0 +1,12 @@
+Overall description 
+This DTL converts a HL7 Version 3 object of PRPA_IN201304UV02 message type to a HL7 version 2 message type for backwards compatibility. These messages are used for resolving duplicate patient records within a Master Patient Index (MPI) or Patient Registry.
+
+Source document: 
+"EnsLib.EDI.XML.Document" is an InterSystems IRIS class type. This class encapsulates an XML document stream. Here, it is holding an HL7 Version 3 "Patient Registry Patient Administration (PRPA)" object of PRPA_IN201304UV02 message type ("Patient Registry Find Candidates Query")
+
+Target Document: 
+"EnsLib.HL7.Message" is an InterSystems IRIS class type. This class representing all HL7 version 2 message documents using the Virtual Document (VDoc) architecture in InterSystems IRIS. The ADT_A18 event is the "legacy" or "backward compatibility" version of a patient merge.
+
+Key assignments/mappings
+The Prior Patient.ID Number in the MRG (Merge Patient Information) segment of the target is being populated from the source. This field is used to identify an incorrect or old patient ID that needs to be merged or changed to a new, correct one. 
+There are many other mappings between the source and the target. Some things the user needs to be careful about it that the mappings between source and target are in the expected formats, or from the expected list of values the target is allowed to have. For instance, it is possible that the mapping for target.{PID:PatientIdentifierList().IdentifierTypeCode} might be erroneous as it is being mapped from a "displayName.value" category, which might not be a code.  

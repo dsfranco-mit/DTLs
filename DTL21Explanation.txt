@@ -1,0 +1,14 @@
+This transformation creates a new HL7v2 version of a custom schema PS document type ADT_A11.  The source document is a custom schema ES of an ADT_A11 document.
+
+The source MSH record is copied into the target MSH record with the following changes
+    - E is assigned to the target SendingApplication
+    - OH_INC is assigned to the target SendingFacility
+    - PS is assigned to the target ReceivingApplication
+    - 2.5 is assigned to the target VersionID.VersionID
+
+The source EVN is copied into the target EVN
+
+The source PID is copied into the target PID with the following changes
+    - The last identifier from the repeating PatientIdentifierList is assigned to the target PID.PatientID
+
+The PD1, PV1, PV2 segments and all repeating OBX segments are copied from source to target.

@@ -1,0 +1,51 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='BKIP.VisitInfo.InPatientInfo.MSG.InPatientInfoAdd' sourceDocType='2.4:ADT_A01' create='new' language='objectscript' >
+<assign value='source.{MSH:MessageControlID}' property='target.Head.MessageID' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage}' property='target.Head.CreationTime' action='set' />
+<assign value='source.{MSH:SendingApplication}' property='target.Head.SenderID' action='set' />
+<assign value='source.{MSH:ReceivingApplication}' property='target.Head.ReceiverID' action='set' />
+<assign value='"O"' property='target.Head.IfReceipt' action='set' />
+<foreach property='source.{DG1()}' key='k1' ><assign value='source.{DG1(k1):DiagnosisCodingMethod}' property='target.Body.WesternDias.(k1).WesternIllnessDiaCode' action='set' />
+<assign value='source.{DG1(k1):DiagnosisDescription}' property='target.Body.WesternDias.(k1).WesternIllnessDiaName' action='set' />
+<assign value='source.{DG1(k1):DiagnosingClinician().IDnumberST}' property='target.Body.WesternDias.(k1).WesternDiaLaborNO' action='set' />
+<assign value='source.{DG1(k1):DiagnosisCodingMethod}' property='target.Body.TCMDias.(k1).TCMIllnessDiaCode' action='set' />
+<assign value='source.{DG1(k1):DiagnosisDescription}' property='target.Body.TCMDias.(k1).TCMIllnessDiaName' action='set' />
+<assign value='source.{DG1(k1):DiagnosingClinician().IDnumberST}' property='target.Body.TCMDias.(k1).TCMDiaLaborNO' action='set' />
+</foreach><assign value='source.{PV1:VisitNumber.ID}' property='target.Body.InPatientNO' action='set' />
+<assign value='source.{PV1:SetIDPV1}' property='target.Body.VisitNum' action='set' />
+<assign value='source.{PV1:VisitNumber.ID}' property='target.Body.VisitSerialNum' action='set' />
+<if condition='..Exists("就诊类别转换V2",source.{PV1:PatientClass})' ><true><assign value='..Lookup("就诊类别转换V2",source.{PV1:PatientClass})' property='target.Body.VisitTypeCode' action='set' />
+<assign value='..Lookup("就诊类别代码",target.Body.VisitTypeCode)' property='target.Body.VisitTypeName' action='set' />
+</true>
+<false>
+<assign value='"9"' property='target.Body.VisitTypeCode' action='set' />
+<assign value='"其它"' property='target.Body.VisitTypeName' action='set' />
+</false>
+</if>
+<assign value='source.{PV1:AlternateVisitID.checkdigitST}' property='target.Body.VisitReasonName' action='set' />
+<assign value='source.{PV1:AdmitDateTime}' property='target.Body.AdmissionDate' action='set' />
+<assign value='source.{PV1:AlternateVisitID.ID}' property='target.Body.InPatientTimes' action='set' />
+<assign value='source.{PID:PatientID}' property='target.Body.PatientID' action='set' />
+<assign value='source.{PID:PatientAccountNumber.identifiertypecodeID}' property='target.Body.MedicalInsureTypeCode' action='set' />
+<assign value='source.{PID:PatientAccountNumber.assigningfacility}' property='target.Body.MedicalInsureTypeName' action='set' />
+<assign value='source.{PID:SSNNumberPatient}' property='target.Body.IDCardNO' action='set' />
+<assign value='source.{PID:PatientName()}' property='target.Body.PatientName' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.facilityHD.namespaceID}' property='target.Body.DeptID' action='set' />
+<assign value='source.{PV1:AttendingDoctor().IDnumberST}' property='target.Body.DoctorEmployID' action='set' />
+<assign value='source.{PV1:AttendingDoctor().givenname}' property='target.Body.DutyDoctorName' action='set' />
+<if condition='source.{PV1:AttendingDoctor().givenname}' ><true><assign value='source.{PV1:AttendingDoctor().IDnumberST}' property='target.Body.DoctorEmployID' action='set' />
+<assign value='source.{PV1:AttendingDoctor().givenname}' property='target.Body.DutyDoctorName' action='set' />
+</true>
+<false>
+<assign value='source.{PV1:AdmittingDoctor().familyname.surname}' property='target.Body.DutyDoctorName' action='set' />
+<assign value='source.{PV1:AdmittingDoctor().IDnumberST}' property='target.Body.DoctorEmployID' action='set' />
+</false>
+</if>
+<assign value='source.{PV1:AssignedPatientLocation.facilityHD.universalID}' property='target.Body.DeptName' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.pointofcare}' property='target.Body.WardID' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.pointofcare}' property='target.Body.WardName' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.room}' property='target.Body.WardHouseCode' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.room}' property='target.Body.WardHouseName' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.bed}' property='target.Body.WardBedCode' action='set' />
+<assign value='source.{PV1:AssignedPatientLocation.bed}' property='target.Body.WardBedName' action='set' />
+<assign value='"枣阳"' property='target.Body.ServiceOrgID' action='set' />
+</transform>

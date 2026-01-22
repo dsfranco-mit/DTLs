@@ -1,0 +1,6 @@
+<transform sourceClass='HEREN.Meta.MSG.reqBase' targetClass='HEREN.Meta.CommonResponse' create='new' language='objectscript' >
+<assign value='source.MsgSender' property='target.MsgSender' action='set' />
+<assign value='source.MsgReceiver' property='target.MsgReceiver' action='set' />
+<assign value='source.MsgID' property='target.MsgID' action='set' />
+<assign value='source.MsgEvent' property='target.ACKEvent' action='set' />
+</transform>

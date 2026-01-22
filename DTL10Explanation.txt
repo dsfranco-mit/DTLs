@@ -1,0 +1,26 @@
+Describe what the transformation does overall
+The transormation pulls information from a custom schema and populates fields in an HL7 PV1 segment which is a segment that has  information about a patient visit / encounter.
+
+Identify the source and target document types
+Source Class: HEREN.Meta.Pat.PatVisitInfo
+Source DocType: n/a
+Target Class: EnsLib.HL7.Segment
+Target DocType: 2.4:PV1
+
+Identify and explain the key assignments/mappings if visible
+- Information about the message such as Patient Class, Assigned Patient Location, Admission Type, Admitting Doctor, Referring Doctor, etc
+- attending doctor ID number is mapped from the AttendingDoctorName field
+- attending doctor family name is mapped from the AdmCondition field
+- InterestCode is being mapped from the FeverIndicator field
+
+
+Describe any function calls if visible
+N/A 
+
+Describe an conditions/loops you can refer if visible
+N/A
+
+Explicitly state when information cannot be determined from the snippet
+Whether hard-coding "1" is correct in all message scenarios for SetIDPV1 - what if you have multiple PV1 segments.
+Whether setting referring doctor's and admitting doctor's family name / surname to the full name in source is correct.
+Whether provider repetitions beyond (1) are required.

@@ -1,0 +1,11 @@
+<transform sourceClass='EnsLib.EDI.XML.Document' targetClass='EnsLib.HL7.Message' sourceDocType='QUMT_IN020030UV01:QUMT_IN020030UV01' targetDocType='2.5.1:SQM_S25' create='new' language='objectscript' >
+<assign value='source.{id().extension}' property='target.{MSH:MessageControlID}' action='set' />
+<assign value='source.{creationTime().value}' property='target.{MSH:DateTimeOfMessage.Time}' action='set' />
+<assign value='"SQM"' property='target.{MSH:MessageType.MessageCode}' action='set' />
+<assign value='"S25"' property='target.{MSH:MessageType.TriggerEvent}' action='set' />
+<assign value='source.{controlActProcess.queryByParameter.queryByParameterPayload().effectiveTime.value().low.value}' property='target.{QRF:WhenDataStartDateTime}' action='set' />
+<assign value='source.{controlActProcess.queryByParameter.queryByParameterPayload().effectiveTime.value().high.value}' property='target.{QRF:WhenDataEndDateTime}' action='set' />
+<assign value='source.{controlActProcess.queryByParameter.queryByParameterPayload().patientId.value().item().extension}' property='target.{ARQgrp.PID:PatientID.IDNumber}' action='set' />
+<assign value='source.{controlActProcess.queryByParameter.queryByParameterPayload().actId().value().item().extension}' property='target.{QRD:QueryID}' action='set' />
+<assign value='source.{controlActProcess.queryByParameter.queryByParameterPayload().authorId.value().item().extension}' property='target.{QRD:WhoSubjectFilter(1).IDNumber}' action='set' />
+</transform>

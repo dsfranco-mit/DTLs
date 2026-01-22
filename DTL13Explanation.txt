@@ -1,0 +1,11 @@
+This transformation creates a new HL7 version 2 "Medical document cancel notification (MDM T11)" document based on a custom schema category OnBaseE based on standard version 2.3.1.
+The source of the data for the document is an existing HL7 version 2 MDM T11 based on custom schema category OnBase
+
+The MSH segment is copied and then the following fields changed:
+    "E" is assigned to the SendingApplication & SendingFacility NamespaceID
+    "ONBASE" is assigned to the ReceivingApplication & ReceivingFacility NamespaceID
+
+The EVN, PID, PV1, TXA, OBX and NTE segments are copied from the source with the changes being that:
+    Each of the source's subfield IDNumber of the repeating PID's PatientIdentifierList field are copied to the target's subfield IDNumber within PID's repeating field AlternatePatientIDPID using the same position as the source's PatientIdentifierList.
+    The TXA's SetIDTXA is assigned 1 and DocumentCompletionStatus set to "DI".
+    The OBX's ValueType is assigned "RP".

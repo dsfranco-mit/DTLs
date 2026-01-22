@@ -1,0 +1,35 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='EORUTOG:ORU_R01' targetDocType='2.4:ORU_R01' create='new' language='objectscript' >
+    <group expanded='false' >
+        <annotation>*** MSH ***</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** PID ***</annotation>
+        <assign value='source.{PIDgrpgrp().PIDgrp.PID}' property='target.{PIDgrpgrp().PIDgrp.PID}' action='set' />
+        <assign value='source.{PIDgrpgrp().PIDgrp.PV1grp.PV1:VisitNumber}' property='target.{PIDgrpgrp().PIDgrp.PID:PatientAccountNumber}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** PV1 ***</annotation>
+        <assign value='source.{PIDgrpgrp().PIDgrp.PV1grp.PV1}' property='target.{PIDgrpgrp().PIDgrp.PV1grp.PV1}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** ORC ***</annotation>
+        <assign value='source.{PIDgrpgrp().ORCgrp().ORC}' property='target.{PIDgrpgrp().ORCgrp().ORC}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** OBR ***</annotation>
+        <assign value='source.{PIDgrpgrp().ORCgrp().OBR}' property='target.{PIDgrpgrp().ORCgrp().OBR}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** OBX ***</annotation>
+        <assign value='source.{PIDgrpgrp().ORCgrp().OBXgrp().OBX}' property='target.{PIDgrpgrp().ORCgrp().OBXgrp().OBX}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** NTE under OBX ***</annotation>
+        <assign value='source.{PIDgrpgrp().ORCgrp().OBXgrp().NTE()}' property='target.{PIDgrpgrp().ORCgrp().OBXgrp().NTE()}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*** NK1 ***</annotation>
+        <assign value='source.{PIDgrpgrp().PIDgrp.NK1()}' property='target.{PIDgrpgrp().PIDgrp.NK1()}' action='set' />
+    </group>
+</transform>

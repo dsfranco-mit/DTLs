@@ -1,0 +1,26 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ESr:ADT_A40' targetDocType='PS:ADT_A18' create='new' language='objectscript' >
+    <group expanded='false' >
+        <annotation>***MSH***</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication}' action='set' />
+        <assign value='"OI"' property='target.{MSH:SendingFacility}' action='set' />
+        <assign value='"PS"' property='target.{MSH:ReceivingApplication}' action='set' />
+        <assign value='"2.5"' property='target.{MSH:VersionID}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***EVN***</annotation>
+        <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>*****PID*****</annotation>
+        <assign value='source.{PID}' property='target.{PID}' action='set' />
+        <comment>
+            <annotation>01/22/20: Copy PID 3 from Source into the PID 2 Target.</annotation>
+        </comment>
+        <assign value='source.{PID:PatientIdentifierList()}' property='target.{PID:PatientIDExternalID}' action='set' />
+    </group>
+    <group expanded='false' >
+        <annotation>***MRG***</annotation>
+        <assign value='source.{MRG}' property='target.{MRG}' action='set' />
+    </group>
+</transform>

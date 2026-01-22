@@ -1,0 +1,27 @@
+This DTL transforms an HL7 2.6:ORU_R01 (Source) message to a custom HL7 message ONBASE:ORU_R01 (Target)
+
+*** The use of continuation pointers is rare and often problematic but included in this transformation
+
+Source MSH segment is copied to target MSH segment
+Target MSH:ReceivingApplication.namespaceID is set to "ONBASE"
+Target MSH:ReceivingFacility.namespaceID is set to "ONBASE"
+Source Group SFT() is copied to Target Group SFT()
+Source segment UAC is copied to Target Segment UAC
+Source Group PIDgrpgrp() is copied to Target Group PIDgrpgrp()
+Source PIDgrpgrp().PIDgrp.PID:PatientIdentifierList().IDNumber is copied to PIDgrpgrp().PIDgrp.PID:AlternatePatientIDPID()
+Source Group DSC is copied to Target Group DSC
+
+Sample Message Below
+ 
+MSH|^~\&|||||12345||ORU^R01|HP0624104528768|P|2.6||||||8859/1
+SFT|SoftwareVendorOrganization|SoftwareCertifiedVersionorRe|SoftwareProductName|SoftwareBinaryID|SoftwareProductInformation|SoftwareInstallDate
+UAC|UserAuthCredentialTypeCode|UserAuthenticationCredential
+PID|||000391742^^^^MR||TEST^TEST||19340520|F||||||||||||
+PV1||I|2 North^^024301&0&0||||||||||||||||214638447|
+OBR|||||||20130624104525
+OBX||ST|0402-f8f5^sMode^MDIL|0|MONITORING||||||F||SETTING
+OBX||NM|0002-4261^PVC^MDIL|0|4|0004-09e0^/min^MDIL|||||F
+OBX||NM|0002-4182^HR^MDIL|0|71|0004-0aa0^bpm^MDIL|||||F
+OBX||ST|0002-d007^RhySta^MDIL|0|Sinus Rhythm||||||F
+OBX||ST|0002-d006^EctSta^MDIL|0|Pair PVCs    ||||||F
+DSC|12345-1

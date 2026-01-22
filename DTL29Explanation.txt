@@ -1,0 +1,28 @@
+This transformation creates a new HL7v2 version of a 2.6:ADT_A12.  The source document is a custom schema ES of an ADT_A13 document.
+
+The source MSH record is copied into the target MSH record with the following changes
+    - SPACE is assigned to the ReceivingApplication.NamepaceID
+    - A13 is assigned to the MessageType.TriggerEvent
+    - 2.6 is assigned as the VersionID
+
+The source EVN is copied into the target EVN
+
+The source PID is copied into the target PID with the following changes
+    - The target PatientName is cleared
+    - By using the PatientName().FamilyName and PatientName.GivenName syntax all repeated family names and given names will be copied to the target message, but all other patient name values in the source message will be dropped.
+    - The first 80 characters of each PatientAddress.StreetAddress are copied into the target PatientAddress.StreetAddress
+    - If the PatientDeathIndicator after being converted to uppercase is a 'Y' assign 20 the target PatientDeathIndicator, otherwise '' will be assigned
+
+
+The source PD1 is copied into the target PD1
+
+The source PV1 is copied into the target PV1 with the following changes
+    - The first 12 characters of AssignedPatientLocation.Room are assigned to the target AssignedPatientLocation.Room
+    - The first 12 characters of AssignedPatientLocation.Bed as assigned to the target AssignedPatientLocation.Bed
+
+The source PV2 is copied into the target PV2 with the following changes
+    - If the Uppercased source:PV2:VisitPublicityCode equals the string 'Y' or the source:PV1:PatientClass equals the string 'IP PSYCH' or the source:PV1:PatientType equals the string 'CONFIDENTIAL' then the target will be assigned the string 'NP' into the PV2:VisitPublicityCode
+
+Each of the OBX segments are copied unchanged from the source to the target message.
+
+Each of the DG1 segments are copied unchanged from the source to the target message.

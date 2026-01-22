@@ -1,0 +1,11 @@
+This transformation converts an xml document of type PRPA_IN302011UV:PRPA_IN302011UV into a standard HL7 2.5.1 ADT_A02 message which represents a patient visit. The process first assigns values to the MSH fields MessageControlID, DateTimeOfMessage.Time, MessageType.MessageCode, MessageType.TriggerEvent. Then it sets the PID PatientID.IDNumber.
+The main part of the transformation then retrieves the corresponding data in the XML document for the PV1 segment fields listed below:
+    PriorPatientLocation.Room
+    PriorPatientLocation.Bed
+    PriorPatientLocation.Floor
+    AssignedPatientLocation.Room
+    AssignedPatientLocation.Bed
+    AssignedPatientLocation.Facility
+    AssignedPatientLocation.Floor
+The function called to retrieve this information is ##class(HCC.Utils.Function).GetDataByXPath.
+Finally the process maps the PV1 AdmitDateTime.Time and DischargeDateTime(1).Time and the PID AlternatePatientIDPID(1).IDNumber.

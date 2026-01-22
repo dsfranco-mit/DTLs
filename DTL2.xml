@@ -1,0 +1,44 @@
+<transform sourceClass='HEREN.PACS.MSG.reqExamOrder' targetClass='HEREN.PACS.MSG.reqEXAM103' create='new' language='objectscript' >
+<assign value='"EXAM103"' property='target.Head.TradeCode' action='set' />
+<assign value='$zdt($h,3)' property='target.Head.TradeTime' action='set' />
+<assign value='$System.Util.CreateGUID()' property='target.Head.TradeNo' action='set' />
+<assign value='"10"' property='target.Head.BranchCode' action='set' />
+<assign value='"TJ"' property='target.Head.SystemCode' action='set' />
+<assign value='"NW"' property='target.Body.OperType' action='set' />
+<assign value='source.Body.PatientInfo.PatientID' property='target.Body.PatientId' action='set' />
+<assign value='source.Body.PatientInfo.PatName' property='target.Body.PatientName' action='set' />
+<assign value='source.Body.PatVisitInfo.PatientClass' property='target.Body.PatientClass' action='set' />
+<assign value='source.Body.OrderInfo.TechnicianID' property='target.Body.TechnicianId' action='set' />
+<assign value='source.Body.PatVisitInfo.VisitNumber' property='target.Body.VisitNo' action='set' />
+<assign value='source.Body.OrderInfo.Technician' property='target.Body.TechnicianName' action='set' />
+<assign value='source.Body.OrderInfo.ExamDateTime' property='target.Body.ExecuteTime' action='set' />
+<assign value='source.Body.OrderInfo.ReportDateTime' property='target.Body.ReportTime' action='set' />
+<assign value='source.Body.OrderInfo.ReportDocNO' property='target.Body.ReportDoctorId' action='set' />
+<assign value='source.Body.OrderInfo.ReportDocName' property='target.Body.ReportDoctorName' action='set' />
+<assign value='source.Body.OrderInfo.VerifierDocNO' property='target.Body.VerifierDoctorId' action='set' />
+<assign value='source.Body.OrderInfo.VerifierDocName' property='target.Body.VerifierDoctorName' action='set' />
+<assign value='source.Body.OrderInfo.VerifierDateTime' property='target.Body.VerifierTime' action='set' />
+<assign value='source.Body.OrderInfo.ReqDateTime' property='target.Body.OperationTime' action='set' />
+<assign value='source.Body.OrderInfo.ReportDocNO' property='target.Body.OperatorId' action='set' />
+<assign value='source.Body.OrderInfo.ReportDocName' property='target.Body.OperatorName' action='set' />
+<assign value='"8"' property='target.Body.ExamStatus' action='set' />
+<assign value='source.Body.OrderInfo.ExamNo' property='target.Body.OrderId' action='set' />
+<assign value='source.Body.OrderInfo.ExamNo' property='target.Body.ExamNo' action='set' />
+<assign value='source.Body.ReportInfo.ReportNo' property='target.Body.Reports.(1).ReportId' action='set' />
+<assign value='source.Body.ReportInfo.ReportUrl' property='target.Body.Reports.(1).UrlPath' action='set' />
+<assign value='source.Body.ReportInfo.Impression' property='target.Body.Reports.(1).Impression' action='set' />
+<assign value='source.Body.ReportInfo.ExamPara' property='target.Body.Reports.(1).ExamPara' action='set' />
+<assign value='source.Body.ReportInfo.IsAbnormal' property='target.Body.Reports.(1).IsAbnormal' action='set' />
+<assign value='source.Body.ReportInfo.UseImage' property='target.Body.Reports.(1).UseImage' action='set' />
+<assign value='source.Body.ReportInfo.ReportPDFUrl' property='target.Body.Reports.(1).ImagePath' action='set' />
+<assign value='source.Body.ReportInfo.CriticalFlag' property='target.Body.Reports.(1).CriticalFlag' action='set' />
+<assign value='source.Body.ReportInfo.InfectionFlag' property='target.Body.Reports.(1).InfectionFlag' action='set' />
+<assign value='source.Body.ReportInfo.ReportMemo' property='target.Body.Reports.(1).Memo' action='set' />
+<assign value='source.Body.ReportInfo.Device' property='target.Body.Reports.(1).Device' action='set' />
+<assign value='source.Body.ReportInfo.Description' property='target.Body.Reports.(1).Description' action='set' />
+<if condition='source.Body.MsgSender="GM"' >
+<true>
+<assign value='source.Body.ReportInfo.Description' property='target.Body.Reports.(1).Description' action='set' />
+</true>
+</if>
+</transform>

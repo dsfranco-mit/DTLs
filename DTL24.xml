@@ -1,0 +1,69 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='BKIP.PatientInfo.MSG.PatientInfoRegister' sourceDocType='2.4:ADT_A05' create='new' language='objectscript' >
+<assign value='source.{MSH:SendingApplication}' property='target.Head.SenderID' action='set' />
+<assign value='source.{MSH:ReceivingApplication}' property='target.Head.ReceiverID' action='set' />
+<assign value='source.{MSH:DateTimeOfMessage}' property='target.Head.CreationTime' action='set' />
+<assign value='source.{MSH:MessageControlID}' property='target.Head.MessageID' action='set' />
+<assign value='"O"' property='target.Head.IfReceipt' action='set' />
+<assign value='"N"' property='target.Head.IfReceipt' action='set' />
+<assign value='source.{PID:PatientID.ID}' property='target.Body.PatientID' action='set' />
+<assign value='source.{PV1:AdmitDateTime}' property='target.Body.RegistrationTime' action='set' />
+<assign value='"枣阳市第一人民医院"' property='target.Body.CreateByOrgName' action='set' />
+<assign value='source.{PID:PhoneNumberHome().Phonenumber}' property='target.Body.PatientPhone' action='set' />
+<assign value='source.{PID:SSNNumberPatient}' property='target.Body.IDCardNO' action='set' />
+<assign value='source.{PID:PatientName()}' property='target.Body.PatientName' action='set' />
+<if condition='..Exists("性别转换V2",source.{PID:AdministrativeSex})' ><true><assign value='..Lookup("性别转换V2",source.{PID:AdministrativeSex})' property='target.Body.SexCode' action='set' />
+<assign value='..Lookup("性别代码",target.Body.SexCode)' property='target.Body.SexName' action='set' />
+</true>
+<false>
+<assign value='"9"' property='target.Body.SexCode' action='set' />
+<assign value='"未说明的性别"' property='target.Body.SexName' action='set' />
+</false>
+</if>
+<assign value='source.{PID:PatientAddress().stateorprovince}' property='target.Body.State' action='set' />
+<assign value='source.{PID:PatientAddress().city}' property='target.Body.City' action='set' />
+<assign value='source.{PID:DateTimeOfBirth.timeofanevent}' property='target.Body.Birthday' action='set' />
+<assign value='source.{PID:PatientAddress().stateorprovince}_source.{PID:PatientAddress().city}_source.{PID:PatientAddress().country}_source.{PID:PatientAddress().streetaddressSAD.streetname}_source.{PID:PatientAddress().streetaddressSAD.dwellingnumber}_source.{PID:PatientAddress().countyparishcode}' property='target.Body.Address' action='set' />
+<assign value='source.{PID:PatientAddress().country}' property='target.Body.County' action='set' />
+<assign value='source.{PID:PatientAddress().countyparishcode}' property='target.Body.Township' action='set' />
+<assign value='source.{PID:PatientAddress().streetaddressSAD.streetname}' property='target.Body.Village' action='set' />
+<assign value='source.{PID:PatientAddress().streetaddressSAD.dwellingnumber}' property='target.Body.HouseNO' action='set' />
+<assign value='source.{PID:PatientAddress().ziporpostalcode}' property='target.Body.PostCode' action='set' />
+<if condition='..Exists("V2婚姻状况代码",source.{PID:MaritalStatus.identifierST})' >
+<true>
+<assign value='..Lookup("婚姻状况转换V2",source.{PID:MaritalStatus.identifierST})' property='target.Body.MarriageCode' action='set' />
+<assign value='..Lookup("婚姻状态代码",target.Body.MarriageCode)' property='target.Body.MarriageName' action='set' />
+</true>
+<false>
+<assign value='"90"' property='target.Body.MarriageCode' action='set' />
+<assign value='"未说明的婚姻状况"' property='target.Body.MarriageName' action='set' />
+</false>
+</if>
+<assign value='source.{PID:PatientAddress().otherdesignation}' property='target.Body.JobName' action='set' />
+<assign value='source.{PID:PhoneNumberBusiness().Phonenumber}' property='target.Body.JobPhone' action='set' />
+<assign value='source.{PID:PatientAccountNumber.ID}' property='target.Body.HealthRecordNO' action='set' />
+<assign value='source.{PID:PatientAccountNumber.ID}' property='target.Body.EHRNum' action='set' />
+<assign value='source.{NK1(1):ContactPersonsTelephoneNumbe(1).phonenumber1}' property='target.Body.ContactsPhone' action='set' />
+<assign value='source.{NK1(1):ContactPersonsName(1).familyname}' property='target.Body.ContactsName' action='set' />
+<assign value='source.{PID:EthnicGroup().identifierST}' property='target.Body.NationCode' action='set' />
+<assign value='source.{PID:EthnicGroup().text}' property='target.Body.NationName' action='set' />
+<assign value='"420683420648700"' property='target.Body.RegisterOrgCode' action='set' />
+<assign value='"01"' property='target.Body.IDCardNOTypeCode' action='set' />
+<assign value='"居民身份证"' property='target.Body.IDCardNOTypeName' action='set' />
+<assign value='source.{NK1(1):Relationship.identifierST}' property='target.Body.FamilyRelationCode' action='set' />
+<assign value='source.{NK1(1):Relationship.text}' property='target.Body.FamilyRelationName' action='set' />
+<assign value='source.{PID:BreedCode.identifierST}' property='target.Body.OccupationTypeCode' action='set' />
+<assign value='source.{PID:BreedCode.text}' property='target.Body.OccupationTypeName' action='set' />
+<assign value='source.{PID:PatientAccountNumber.identifiertypecodeID}' property='target.Body.MedicalInsureTypeCode' action='set' />
+<assign value='source.{PID:PatientAccountNumber.assigningfacility}' property='target.Body.MedicalInsureTypeName' action='set' />
+<assign value='"420683420648700"' property='target.Body.CreateByOrgCode' action='set' />
+<if condition='source.{PV1:OtherHealthcareProvider().IDnumberST}' >
+<true>
+<assign value='source.{PV1:OtherHealthcareProvider().IDnumberST}' property='target.Body.CreateByCode' action='set' />
+<assign value='source.{PV1:OtherHealthcareProvider().familyname}' property='target.Body.CreateByName' action='set' />
+</true>
+<false>
+<assign value='"99999"' property='target.Body.CreateByCode' action='set' />
+<assign value='"银医自助"' property='target.Body.CreateByName' action='set' />
+</false>
+</if>
+</transform>

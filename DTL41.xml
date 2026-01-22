@@ -1,0 +1,51 @@
+<transform sourceClass='ABC.RecordMap.Member.MEMBER.Record' targetClass='HS.SDA3.Patient' create='new' language='objectscript' >
+<assign value='aux("Source")' property='tSource' action='set' />
+<assign value='..Piece(tSource,"_",1,1)' property='tDataSource' action='set' />
+<assign value='tDataSource' property='target.EnteredAt.Code' action='set' />
+<assign value='source.MemberID' property='target.PatientNumbers.(1).Number' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(1).Organization.Code' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(1).ISOAssigningAuthority' action='set' />
+<assign value='"MRN"' property='target.PatientNumbers.(1).NumberType' action='set' />
+<assign value='tDataSource' property='target.PatientNumbers.(1).EnteredAt.Code' action='set' />
+<assign value='source.MemberID' property='target.PatientNumbers.(2).Number' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(2).Organization.Code' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(2).ISOAssigningAuthority' action='set' />
+<assign value='"MB"' property='target.PatientNumbers.(2).NumberType' action='set' />
+<assign value='source.MemberID' property='target.PatientNumbers.(3).Number' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(3).Organization.Code' action='set' />
+<assign value='aux("AA")' property='target.PatientNumbers.(3).ISOAssigningAuthority' action='set' />
+<assign value='"um"' property='target.PatientNumbers.(3).NumberType' action='set' />
+<assign value='tDataSource' property='target.PatientNumbers.(2).EnteredAt.Code' action='set' />
+<assign value='..ConvertDateTime(source.DateOfBirth,"%Y%m%d")' property='target.BirthTime' action='set' />
+<assign value='source.FirstName' property='target.Name.GivenName' action='set' />
+<assign value='source.LastName' property='target.Name.FamilyName' action='set' />
+<if condition='source.MiddleName&apos;=""'  expanded='false' >
+<true>
+<assign value='source.MiddleName' property='target.Name.MiddleName' action='set' />
+</true>
+</if>
+<if condition='source.Suffix&apos;=""'  expanded='false' >
+<true>
+<assign value='source.Suffix' property='target.Name.NameSuffix' action='set' />
+</true>
+</if>
+<assign value='source.GenderCode' property='target.Gender.Code' action='set' />
+<assign value='source.BirthSex' property='target.BirthGender.Code' action='set' />
+<assign value='source.RaceCode' property='target.Race.Code' action='set' />
+<assign value='source.Ethnicity' property='target.EthnicGroup.Code' action='set' />
+<assign value='source.County' property='target.Addresses.(1).County.Code' action='set' />
+<assign value='source.State' property='target.Addresses.(1).State.Code' action='set' />
+<assign value='source.Country' property='target.Addresses.(1).Country.Code' action='set' />
+<assign value='source.ZipCode' property='target.Addresses.(1).Zip.Code' action='set' />
+<assign value='source.City' property='target.Addresses.(1).City.Code' action='set' />
+<assign value='..ConvertDateTime(source.MemberAddressBeginDate,"%Y%m%d")' property='target.Addresses.(1).FromTime' action='set' />
+<if condition='source.MemberAddressEndDate&apos;="99991231"' >
+<true>
+<assign value='..ConvertDateTime(source.MemberAddressEndDate,"%Y%m%d")' property='target.Addresses.(1).ToTime' action='set' />
+</true>
+</if>
+</transform>
+
+
+        "output": "transform sourceClass='ABC.RecordMap.Member.MEMBER.Record' targetClass='HS.SDA3.Patient' create='new' language='objectscript' >\n<assign value='aux(\"Source\")' property='tSource' action='set' />\n<assign value='..Piece(tSource,\"_\",1,1)' property='tDataSource' action='set' />\n<assign value='tDataSource' property='target.EnteredAt.Code' action='set' />\n<assign value='source.MemberID' property='target.PatientNumbers.(1).Number' action='set' /\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(1).Organization.Code' action='set' />\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(1).ISOAssigningAuthority' action='set' />\n<assign value='\"MRN\"' property='target.PatientNumbers.(1).NumberType' action='set' />\n<assign value='tDataSource' property='target.PatientNumbers.(1).EnteredAt.Code' action='set' />\n<assign value='source.MemberID' property='target.PatientNumbers.(2).Number' action='set' />\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(2).Organization.Code' action='set' />\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(2).ISOAssigningAuthority' action='set' />\n<assign value='\"MB\"' property='target.PatientNumbers.(2).NumberType' action='set' />\n<assign value='source.MemberID' property='target.PatientNumbers.(3).Number' action='set' />\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(3).Organization.Code' action='set' />\n<assign value='aux(\"AA\")' property='target.PatientNumbers.(3).ISOAssigningAuthority' action='set' />\n<assign value='\"um\"' property='target.PatientNumbers.(3).NumberType' action='set' />\n<assign value='tDataSource' property='target.PatientNumbers.(2).EnteredAt.Code' action='set' />\n<assign value='..ConvertDateTime(source.DateOfBirth,\"%Y%m%d\")' property='target.BirthTime' action='set' />\n<assign value='source.FirstName' property='target.Name.GivenName' action='set' />\n<assign value='source.LastName' property='target.Name.FamilyName' action='set' />\n<if condition='source.MiddleName&apos;=\"\"'  expanded='false' >\n<true>\n<assign value='source.MiddleName' property='target.Name.MiddleName' action='set' />\n</true>\n</if>\n<if condition='source.Suffix&apos;=\"\"'  expanded='false' >\n<true>\n<assign value='source.Suffix' property='target.Name.NameSuffix' action='set' />\n</true>\n</if>\n<assign value='source.GenderCode' property='target.Gender.Code' action='set' />\n<assign value='source.BirthSex' property='target.BirthGender.Code' action='set' />\n<assign value='source.RaceCode' property='target.Race.Code' action='set' />\n<assign value='source.Ethnicity' property='target.EthnicGroup.Code' action='set' />\n<assign value='source.County' property='target.Addresses.(1).County.Code' action='set' />\n<assign value='source.State' property='target.Addresses.(1).State.Code' action='set' />\n<assign value='source.Country' property='target.Addresses.(1).Country.Code' action='set' />\n<assign value='source.ZipCode' property='target.Addresses.(1).Zip.Code' action='set' />\n<assign value='source.City' property='target.Addresses.(1).City.Code' action='set' />\n<assign value='..ConvertDateTime(source.MemberAddressBeginDate,\"%Y%m%d\")' property='target.Addresses.(1).FromTime' action='set' />\n<if condition='source.MemberAddressEndDate&apos;=\"99991231\"' >\n<true>\n<assign value='..ConvertDateTime(source.MemberAddressEndDate,\"%Y%m%d\")' property='target.Addresses.(1).ToTime' action='set' />\n</true>\n</if>\n</transform>
+

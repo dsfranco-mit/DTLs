@@ -1,0 +1,19 @@
+This transformation creates a new HL7v2 version of a 2.4:ORU_R01.  The source document is a custom schema EORUTOG of an ORU_R01 document.
+
+The source MSH record is copied into the target MSH record without change.
+
+Each source PID grouping PID segment is copied to the target PID group PID segment
+
+Each source PID grouping PV1 group, PV1 segment VisitNumber is copied to the target PID grouping PID PatientAccountNumber
+
+Each source PID grouping PID PV1 segment is copied into the target PID grouping PV1 segment unchanged
+
+Each source PID grouping ORC group ORC segment is copied into the target PID grouping ORC group ORC segment unchanged
+
+Each source PID grouping ORC group OBR segment is copied into the target PID grouping ORC group OBR segment unchanged
+
+Each source PID grouping ORC group OBX group OBX segment is copied into the target PID grouping ORC group OBX group OBX segment unchanged
+
+Each source PID grouping ORC group OBX group NTE segments is copied into the target PID grouping ORC group OBX group NTE segments unchanged
+
+Each source PID grouping PID group NK1 segments is copied into the target PID grouping PID group NK1 segments unchanged

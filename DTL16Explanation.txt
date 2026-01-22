@@ -1,0 +1,9 @@
+This transformation creates a new HL7 version 2 "ADT Merge patient information (ADT A18) [for backward compatibility only]" document based on a custom schema category PS based on standard version 2.5
+The source of the data for the document is an existing HL7 version 2 "ADT message - Merge patient - patient identifier list (ADT A40)" based on custom schema category ESr
+
+The MSH segment is copied and then the following fields changed:
+    "E" is assigned to the SendingApplication
+    "OI" is assigned to the SendingFacility
+    "PS" is assigned to the ReceivingApplication
+
+The EVN, PID and MRG segments are copied from the source with the only change being to the target PID segment where the PatientIDExternalID [PID:2] is set to the last value of the source's PID:PatientIdentifierList() [PID:3]. Note the comments in the DTL state the target's PID:PatientIDExternalID is field 2. This implies the custom schema 'PS' has modified the standard name from PatientID.

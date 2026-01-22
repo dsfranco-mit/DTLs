@@ -1,0 +1,8 @@
+This transformation creates a new HL7 version 2 "ADT - Pre-admit a patient (ADT A05)" document based on a custom schema category ES based on standard 2.3.
+The source of the data for the document is an existing HL7 version 2 ADT A05 based on standard schema category 2.5.1
+
+The EVN segment is copied and the EventTypeCode field is assigned "A05"
+The PID segment is copied and the SSNNumberPatient value is removed
+The PD1,ROL,PV1,ROLi2 & DG1 segments are copied 
+Any ~ after "NPI" in composite person field is removed (except for RolePerson) and if IdentifierTypeCode="PROVID" the composite field is removed
+

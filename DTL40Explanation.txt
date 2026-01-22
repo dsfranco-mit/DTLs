@@ -1,0 +1,11 @@
+This transformation converts standard XML-based HL7 Version 3 PRSC_IN010201UV01 (Revise Appointment Notification) messages into a standard HL7 Version 2.5.1 SRM_S01 (Schedule Request Message) message. 
+
+The process begins by creating a new SRM_S01 message, and then maps header information, patient information, appointment information, and resource group information.
+
+The core logic of the transformation is flat, and involves a single pass without iterating or looping. Except for one mapping, values are directly copied from source to target fields without format changes or value lookups. The mapping for PatientName uses an XML lookup method (##class(HCC.Utils.Functions).GetDataByXPath) to retrieve the patient name from the XML contents of the source field source.{controlActProcess().subject().encounterAppointment().subject().patient().choice.patientPerson().name()}.  The values for fields MessageCode and TriggerEvent in the MSH header are hard coded into the transformation and not pulled from the source document.
+
+A number of assign actions refer to repeating source elements without specifying a numeric subscript, which is considered best practive. For example:
+source.{controlActProcess().subject().encounterAppointment().subject().patient().choice.patientPerson().name()}
+
+In this example controlActProcess(), subject(), encounterAppointment(), subject(), patient(), patientPerson() and name() should contain subscripts like this:
+source.{controlActProcess(1).subject(1).encounterAppointment(1).subject(1).patient(1).choice.patientPerson(1).name(1)}

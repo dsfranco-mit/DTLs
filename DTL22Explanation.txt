@@ -1,0 +1,4 @@
+This DTL converts a message object of type HEREN.PACS.MSG.reqUpdateExamStatus to HEREN.PACS.MSG.reqEXAM101. 
+Here we see that some properties of the target are directly being assigned values, for instance the TradeCode, TradeTime, TradeNumber, etc are assigned values using the set statement. 
+We also see that some properties of the target are the modified versions of similar properties in the source. For instance, target.Body.PatientId is $case(source.Body.PatientID,"P":"H",:source.Body.PatientID). This means that if source.Body.PatientID is "P", target.Body.PatientId will be "H", otherwise they will be the same. 
+We also see that both target.Body.OrderNo and target.Body.ExamNo are the same as source.Body.OrderID. This means that the user needs to be aware of this to make sure this is not an error and both these target properties can have the same value. It is possible that this is an error in the DTL

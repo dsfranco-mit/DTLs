@@ -1,0 +1,22 @@
+<transform sourceClass='HEREN.Meta.Pat.PatBasicInfo' targetClass='EnsLib.HL7.Segment' targetDocType='2.4:PID' create='new' language='objectscript' >
+<assign value='"PID"' property='target.{}' action='set' />
+<assign value='"1"' property='target.{SetIDPID}' action='set' />
+<assign value='source.PatientID' property='target.{PatientIdentifierList(1).ID}' action='set' />
+<assign value='source.PatientID' property='target.{PatientID.ID}' action='set' />
+<assign value='source.PatientID' property='target.{PatientIdentifierList(2).ID}' action='set' />
+<assign value='source.PatName' property='target.{PatientName(1).familyname.surname}' action='set' />
+<assign value='source.PatNamePinyin' property='target.{PatientName(1).givenname}' action='set' />
+<assign value='##class(HEREN.Module.TimeFunction).Trans2HL7DT(source.PatDOB)' property='target.{DateTimeOfBirth.timeofanevent}' action='set' />
+<assign value='source.MailingAddress' property='target.{PatientAddress(1).streetaddressSAD.streetormailingaddress}' action='set' />
+<assign value='source.PhoneNumberHome' property='target.{PhoneNumberHome(1).anytext}' action='set' />
+<assign value='source.PresentAddressZipcode' property='target.{PatientAddress().ziporpostalcode}' action='set' />
+<assign value='source.PhoneNumberBusiness' property='target.{PhoneNumberBusiness(1).anytext}' action='set' />
+<assign value='source.MaritalStatus' property='target.{MaritalStatus.identifierST}' action='set' />
+<assign value='source.PatSex' property='target.{AdministrativeSex}' action='set' />
+<assign value='source.IDNO' property='target.{SSNNumberPatient}' action='set' />
+<assign value='source.PatAge' property='target.{PatientName(1).secondandfurthergivennamesor}' action='set' />
+<assign value='source.PhoneNumber' property='target.{PhoneNumberHome().phonenumber1}' action='set' />
+<assign value='source.Nation' property='target.{EthnicGroup().text}' action='set' />
+<assign value='source.InHos' property='target.{Race(1).text}' action='set' />
+<assign value='source.HealthCardNo' property='target.{PatientAccountNumber.ID}' action='set' />
+</transform>

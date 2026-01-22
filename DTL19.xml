@@ -1,0 +1,20 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:ADT_A01' targetDocType='2.3:ADT_A01' create='new' language='objectscript' >
+    <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+    <assign value='"2.3"' property='target.{MSH:VersionID}' action='set' />
+    <if condition='..Contains($piece($system,"."),"prd")' expanded='false' >
+        <true>
+            <assign value='"P"' property='target.{MSH:ProcessingID.ProcessingID}' action='set' />
+        </true>
+        <false>
+            <assign value='"T"' property='target.{MSH:ProcessingID.ProcessingID}' action='set' />
+        </false>
+    </if>
+    <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    <assign value='source.{PID}' property='target.{PID}' action='set' />
+    <assign value='source.{NK1()}' property='target.{NK1()}' action='set' />
+    <assign value='source.{PD1}' property='target.{PD1}' action='set' />
+    <assign value='source.{PV1}' property='target.{PV1}' action='set' />
+    <assign value='source.{IN1grp().IN1}' property='target.{IN1grp().IN1}' action='set' />
+    <assign value='source.{IN1grp().IN2}' property='target.{IN1grp().IN2}' action='set' />
+    <assign value='source.{IN1grp().IN3(1)}' property='target.{IN1grp().IN3}' action='set' />
+</transform>

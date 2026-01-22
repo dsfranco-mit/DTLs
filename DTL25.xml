@@ -1,0 +1,17 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:RDE_O11' targetDocType='SL:RDE_O11' create='new' language='objectscript' >
+    <group>
+        <annotation>***** MSH *****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication.NamespaceID}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingFacility.NamespaceID}' action='set' />
+        <assign value='"SL"' property='target.{MSH:ReceivingApplication.NamespaceID}' action='set' />
+        <assign value='"HL7GATE"' property='target.{MSH:ReceivingFacility.NamespaceID}' action='set' />
+        <assign value='"O01"' property='target.{MSH:MessageType.TriggerEvent}' action='set' />
+    </group>
+    <assign value='source.{SFT()}' property='target.{SFT()}' action='set' />
+    <assign value='source.{UAC}' property='target.{UAC}' action='set' />
+    <assign value='source.{NTE()}' property='target.{NTE()}' action='set' />
+    <assign value='source.{PIDgrp}' property='target.{PIDgrp}' action='set' />
+    <assign value='source.{ORCgrp()}' property='target.{ORCgrp()}' action='set' />
+    <assign value='source.{ZRX}' property='target.{ZRX}' action='set' />
+</transform>

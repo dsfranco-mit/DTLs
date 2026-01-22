@@ -1,0 +1,15 @@
+Source is an XML PRSC_IN100000UV:PRSC_IN100000UV document
+Target is an HL7 2.5.1:SQM_S25 document
+set the target MSH:MessageControlID= source id().extension
+set the target MSH:DateTimeOfMessage= source creationTime().value
+set the target MSH:MessageType.MessageCode= "SQM"
+set the target MSH:MessageType.TriggerEvent= "S25"
+set the target QRF:WhenDataStartDateTime= source controActProcess().queryByParameter.effectiveTime.value().low.value
+set the target QRF:WhenDataEndDateTime= source controActProcess().queryByParameter.effectiveTime.value().high.value
+set the target QRD:QueryId= source controActProcess().queryByParameter.queryId.extension
+set the target QRD:WhoSubjectFilter(1).IDNumber= source controlActProcess().queryByParameter.employeeId.value().item().extension
+set the target QRD:WhoSubjectFilter().FamilyName= source controlActProcess().queryByParameter.employeeId.semanticsText.value
+set the target QRD:WhatSubjectFilter(1)= source controlActProcess().queryByParameter.slotType.value().displayName.value
+set the target QRD:WhatDepartmentDataCode(1).Identifier= source controlActProcess().queryByParameter.resourceDept.value().item().extension
+set the target QRD:WhatDepartmentDataCode().Text= source controlActProcess().queryByParameter.resourceDept.semanticsText.value
+set the target QRD:QueryResultsLevel= source controlActProcess().queryByParameter.scheduleId.value().item().extension

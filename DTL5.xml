@@ -1,0 +1,106 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:ADT_A05' targetDocType='2.5.1:ADT_A05' create='new' language='objectscript' >
+<group expanded='false' >
+<annotation>*****MSH*****</annotation>
+<assign value='source.{MSH}' property='target.{MSH}' action='set' />
+<assign value='"2.3"' property='target.{MSH:VersionID}' action='set' />
+<assign value='"ADT^A05"' property='target.{MSH:MessageType}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*****EVN*****</annotation>
+<assign value='source.{EVN}' property='target.{EVN}' action='set' />
+<assign value='"A05"' property='target.{EVN:EventTypeCode}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>*****PID*****</annotation>
+<assign value='source.{PID}' property='target.{PID}' action='set' />
+<assign value='""' property='target.{PID:SSNNumberPatient}' action='set' />
+</group>
+<group expanded='false' >
+<annotation>******PD1******</annotation>
+<assign value='source.{PD1}' property='target.{PD1}' action='set' />
+<foreach property='target.{PD1:PatientPrimaryCareProviderNa()}' key='i1' >
+<if condition='target.{PD1:PatientPrimaryCareProviderNa(i1).IdentifierTypeCode}="PROVID"' expanded='false' >
+<true>
+<assign value='' property='target.{PD1:PatientPrimaryCareProviderNa(i1)}' action='remove' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{PD1:PatientPrimaryCareProviderNa},"NPI~","NPI")' property='target.{PD1:PatientPrimaryCareProviderNa}' action='set' />
+</group>
+<group>
+<annotation>*****ROL AFTER PD1*****</annotation>
+<assign value='source.{ROL()}' property='target.{ROL()}' action='set' />
+<foreach property='source.{ROL()}' key='k1' >
+<assign value='' property='target.{ROL(k1):RolePerson()}' action='clear' />
+<foreach property='source.{ROL(k1):RolePerson()}' key='k2' >
+<if condition='source.{ROL(k1):RolePerson(k2).IdentifierTypeCode}="NPI"' >
+<true>
+<assign value='source.{ROL(k1):RolePerson(k2)}' property='target.{ROL(k1):RolePerson(1)}' action='set' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{ROL(k1):RolePerson},"NPI~","NPI")' property='target.{ROL(k1):RolePerson}' action='set' disabled='1' />
+</foreach>
+</group>
+<group expanded='false' >
+<annotation>*****PV1*****</annotation>
+<assign value='source.{PV1}' property='target.{PV1}' action='set' />
+<group expanded='false' >
+<foreach property='target.{PV1:AttendingDoctor()}' key='i2' expanded='false' >
+<if condition='target.{PV1:AttendingDoctor(i2).IdentifierTypeCode}="PROVID"' >
+<true>
+<assign value='' property='target.{PV1:AttendingDoctor(i2)}' action='remove' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{PV1:AttendingDoctor},"NPI~","NPI")' property='target.{PV1:AttendingDoctor}' action='set' />
+<foreach property='target.{PV1:ReferringDoctor()}' key='i3' expanded='false' >
+<if condition='target.{PV1:ReferringDoctor(i3).IdentifierTypeCode}="PROVID"' expanded='false' >
+<true>
+<assign value='' property='target.{PV1:ReferringDoctor(i3)}' action='remove' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{PV1:ReferringDoctor},"NPI~","NPI")' property='target.{PV1:ReferringDoctor}' action='set' />
+<foreach property='target.{PV1:ConsultingDoctor()}' key='i4' expanded='false' >
+<if condition='target.{PV1:ConsultingDoctor(i4).IdentifierTypeCode}="PROVID"' expanded='false' >
+<true>
+<assign value='' property='target.{PV1:ConsultingDoctor(i4)}' action='remove' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{PV1:ConsultingDoctor},"NPI~","NPI")' property='target.{PV1:ConsultingDoctor}' action='set' />
+<foreach property='target.{PV1:AdmittingDoctor()}' key='i5' expanded='false' >
+<if condition='target.{PV1:AdmittingDoctor(i5).IdentifierTypeCode}="PROVID"' expanded='false' >
+<true>
+<assign value='' property='target.{PV1:AdmittingDoctor(i5)}' action='remove' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{PV1:AdmittingDoctor},"NPI~","NPI")' property='target.{PV1:AdmittingDoctor}' action='set' />
+</group>
+</group>
+<group expanded='false' >
+<annotation>*****PV2*****</annotation>
+<assign value='source.{PV2}' property='target.{PV2}' action='set' />
+</group>
+<group>
+<annotation>*****ROL AFTER PV1/PV2*****</annotation>
+<assign value='source.{ROLi2()}' property='target.{ROLi2()}' action='set' />
+<foreach property='source.{ROLi2()}' key='k3' >
+<assign value='' property='target.{ROLi2(k3):RolePerson()}' action='clear' />
+<foreach property='source.{ROLi2(k3):RolePerson()}' key='k4' >
+<if condition='source.{ROLi2(k3):RolePerson(k4).IdentifierTypeCode}="NPI"' >
+<true>
+<assign value='source.{ROLi2(k3):RolePerson(k4)}' property='target.{ROLi2(k3):RolePerson(1)}' action='set' />
+</true>
+</if>
+</foreach>
+<assign value='..ReplaceStr(target.{ROLi2(k3):RolePerson},"NPI~","NPI")' property='target.{ROLi2(k3):RolePerson}' action='set' disabled='1' />
+</foreach>
+</group>
+<group expanded='false' >
+<annotation>*****DG1****</annotation>
+<assign value='source.{DG1()}' property='target.{DG1()}' action='set' />
+</group>
+</transform>

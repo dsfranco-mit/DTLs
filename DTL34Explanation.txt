@@ -1,0 +1,22 @@
+Describe what the transformation does overall:
+The transformation converts an HL7 v3 PDQ(Patient Demographic Query) into a HL7 v2 message for backward compatability.
+
+
+Identify the source and target document types:
+source class: 'EnsLib.EDI.XML.Document'
+source DocType: 'QUMT_IN020030UV01:QUMT_IN020030UV01'
+target Class: 'EnsLib.HL7.Message' targetDocType: '2.5.1:QRY_R02'
+
+
+Identify and explain the key assignments/mappings if visible:
+The Message Control ID in the target HL7 v2 message is populated from the id.extension element of the source HL7 v3 message. This field is used to uniquely identify the query message.
+The Date/Time of Message in the target is mapped from the creationTime.value in the source. The message code (QRY) and trigger event (R02) are hard-coded rather than derived from the source.
+There are also a bunch pf Query segment mappings like QueryID, WHOSubjectFilter (who or what the query is about). 
+There is also a What Data Code Value Qualifier that maps a time range from the source HL7 v3 message. This is to represent the query wihin the timeframe 
+
+Describe any function calls if visible:
+N/A
+
+Describe an conditions/loops you can refer if visible:
+N/A
+

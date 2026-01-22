@@ -1,0 +1,8 @@
+Source class is a HEREN.Meta.MSG.reqBase
+target class is a HEREN.Meta.CommonResponse
+create a new instance of the target class
+set the target MsgSender property to the source MsgSender property
+set the target MsgReceiver property to the source MsgReceiver property
+set the target MsgID property to the source MsgID property
+set the target ACKEvent property to the source MsgEvent property
+End Transformation

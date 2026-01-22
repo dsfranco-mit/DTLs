@@ -1,0 +1,49 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='RADIANT:ORU_R01' targetDocType='E_2.3:ORU_R01' create='new' language='objectscript' >
+<group>
+<annotation>MSH Segment</annotation>
+<assign value='source.{MSH}' property='target.{MSH}' action='set' />
+<assign value='"EConnect"' property='target.{MSH:ReceivingApplication}' action='set' />
+<if condition='..Contains($piece($system,":"),"prd")' ><true><assign value='"P"' property='target.{MSH:ProcessingID}' action='set' />
+</true>
+<false>
+<assign value='"T"' property='target.{MSH:ProcessingID}' action='set' />
+</false>
+</if>
+<assign value='"2.3"' property='target.{MSH:VersionID}' action='set' />
+</group>
+<group>
+<annotation>PID Segments</annotation>
+<assign value='source.{PIDgrpgrp().PIDgrp.PID}' property='target.{PIDgrpgrp().PIDgrp.PID}' action='set' />
+<assign value='source.{PIDgrpgrp().PIDgrp.PID:PatientID}' property='target.{PIDgrpgrp().PIDgrp.PID:AlternatePatientID}' action='set' />
+<assign value='..Lookup("Race",source.{PIDgrpgrp(1).PIDgrp.PID:Race(1)})' property='target.{PIDgrpgrp().PIDgrp.PID:Race}' action='set' />
+</group>
+<group>
+<annotation>PD1 Segment</annotation>
+<assign value='source.{PIDgrpgrp().PIDgrp.PD1}' property='target.{PIDgrpgrp().PIDgrp.PD1}' action='set' />
+</group>
+<group>
+<annotation>PV1 Segment</annotation>
+<assign value='source.{PIDgrpgrp().PIDgrp.PV1grp.PV1}' property='target.{PIDgrpgrp().PIDgrp.PV1grp.PV1}' action='set' />
+</group>
+<group>
+<annotation>ORCGrp Segments</annotation>
+<foreach property='source.{PIDgrpgrp().ORCgrp()}' key='k1' >
+<group>
+<annotation>ORC Segments</annotation>
+<assign value='source.{PIDgrpgrp().ORCgrp(k1).ORC}' property='target.{PIDgrpgrp().ORCgrp(k1).ORC}' action='set' />
+</group>
+<group>
+<annotation>OBR Segments</annotation>
+<assign value='source.{PIDgrpgrp().ORCgrp(k1).OBR}' property='target.{PIDgrpgrp().ORCgrp(k1).OBR}' action='set' />
+</group>
+<group>
+<annotation>NTE Segments</annotation>
+<assign value='source.{PIDgrpgrp().ORCgrp(k1).NTE()}' property='target.{PIDgrpgrp().ORCgrp(k1).NTE()}' action='set' />
+</group>
+<group>
+<annotation>OBX Segments</annotation>
+<assign value='source.{PIDgrpgrp().ORCgrp(k1).OBXgrp()}' property='target.{PIDgrpgrp().ORCgrp(k1).OBXgrp()}' action='set' />
+</group>
+</foreach>
+</group>
+</transform>

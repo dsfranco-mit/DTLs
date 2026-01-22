@@ -1,0 +1,14 @@
+This transformation creates a new HL7v2 version of a custom schema OC with a document of ADT_A12.  The source document is a custom schema ESuper of an ADT_A12 document.
+
+The source MSH record is copied into the target MSH record with the following changes
+    - OC is assigned to the ReceivingApplication.NamepaceID
+    - 2.5 is assigned as to the target VersionID
+
+The source EVN is copied into the target EVN
+
+The source PID is copied into the target PID with the following changes
+    - The source PV1:VisitNumber is copied to the target PID:PatientAccountNumber
+
+The source PV1 is copied into the target PV1 unchanged 
+
+Each of the OBX segments are copied unchanged from the source to the target message.

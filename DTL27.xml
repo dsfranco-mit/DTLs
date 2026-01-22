@@ -1,0 +1,13 @@
+<transform sourceClass='HEREN.Meta.MSG.reqBase' targetClass='EnsLib.HL7.Segment' targetDocType='2.4:MSH' create='new' language='objectscript' >
+<assign value='"MSH"' property='target.{}' action='set' />
+<assign value='"|"' property='target.{FieldSeparator}' action='set' />
+<assign value='"^~\\&amp;"' property='target.{EncodingCharacters}' action='set' />
+<assign value='##class(EnsLib.HL7.Message).NewControlID()' property='target.{MessageControlID}' action='set' />
+<assign value='"HIS"' property='target.{SendingApplication.namespaceID}' action='set' />
+<assign value='##class(HEREN.Module.TimeFunction).Trans2HL7DT()' property='target.{DateTimeOfMessage.timeofanevent}' action='set' />
+<assign value='"P"' property='target.{ProcessingID}' action='set' />
+<assign value='"2.4"' property='target.{VersionID}' action='set' />
+<assign value='"NE"' property='target.{AcceptAcknowledgmentType}' action='set' />
+<assign value='"AL"' property='target.{ApplicationAcknowledgmentTyp}' action='set' />
+<assign value='"utf-8"' property='target.{CharacterSet()}' action='set' />
+</transform>

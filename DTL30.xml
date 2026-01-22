@@ -1,0 +1,44 @@
+<transform sourceClass='EnsLib.HL7.Message' targetClass='EnsLib.HL7.Message' sourceDocType='ES:ADT_A17' targetDocType='2.4:ADT_A02' create='new' language='objectscript' >
+    <group>
+        <annotation>This DTL performs mapping of E ADT E A17 bed swap to ADT A02 transfer</annotation>
+    </group>
+    <group>
+        <annotation>*****MSH*****</annotation>
+        <assign value='source.{MSH}' property='target.{MSH}' action='set' />
+        <assign value='"E"' property='target.{MSH:SendingApplication}' action='set' />
+        <assign value='..Lookup("Softbank Facilities",source.{MSH:SendingFacility.NamepaceID},"OH",3)' property='target.{MSH:SendingFacility}' action='set' />
+        <assign value='"BLAB"' property='target.{MSH:ReceivingApplication}' action='set' />
+        <assign value='"LAB"' property='target.{MSH:ReceivingFacility}' action='set' />
+        <assign value='"2.4"' property='target.{MSH:VersionID.versionID}' action='set' />
+    </group>
+    <group>
+        <assign value='source.{EVN}' property='target.{EVN}' action='set' />
+    </group>
+    <group>
+        <assign value='source.{PIDgrp(2).PID}' property='target.{PID}' action='set' />
+    </group>
+    <group>
+        <assign value='source.{PIDgrp(2).PV1}' property='target.{PV1}' action='set' />
+        <if condition='..Contains(source.{PIDgrp(2).PV1:AssignedPatientLocation.Bed},"-")' >
+            <true>
+                <assign value='..Piece(source.{PIDgrp(2).PV1:AssignedPatientLocation.Bed},"-",3)' property='target.{PV1:AssignedPatientLocation.bed}' action='set' />
+            </true>
+        </if>
+        <comment>
+            <annotation>Remove the &quot;ED&quot; from the bed if the patient is in the ED</annotation>
+        </comment>
+        <if condition='..StartsWith(source.{PIDgrp(2).PV1:AssignedPatientLocation.Bed},"ED")' >
+            <true>
+                <assign value='..SubString(source.{PIDgrp(2).PV1:AssignedPatientLocation.Bed},3)' property='target.{PV1:AssignedPatientLocation.bed}' action='set' />
+            </true>
+        </if>
+        <comment>
+            <annotation>If the patient is in a pool room, blank out the bed</annotation>
+        </comment>
+        <if condition='..Contains(source.{PIDgrp(2).PV1:AssignedPatientLocation.Room},"POOL")' >
+            <true>
+                <assign value='' property='target.{PV1:AssignedPatientLocation.bed}' action='clear' />
+            </true>
+        </if>
+    </group>
+</transform>

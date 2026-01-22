@@ -1,0 +1,34 @@
+This DTL transforms a custom HL7 ES:RDE_O11 (Source) message to a custom HL7 message SL:RDE_O11 (Target)
+
+*** The use of continuation pointers is rare and often problematic but included in this transformation
+
+Source MSH segment is copied to target MSH segment
+Target MSH:SendingApplication.namespaceID is set to "E"
+Target MSH:SendingFacility.namespaceID is set to "E"
+Target MSH:ReceivingApplication.NamespaceID set to "SL"
+Target MSH:ReceivingFacility.NamespaceID set to "HL7GATE"
+Target MSH:MessageType.TriggerEvent set to "O01"
+Source Group SFT() is copied to Target Group SFT()
+Source Segment UAC is copied to Target Segment UAC
+Source Group NTE() is copied to Target Group NTE()
+Source PIDgrp() is copied to Target PIDgrp()
+Source ORCgrp() is copied to Target ORCgrp()
+Source Segment ZRX is copied to Target Segment ZRX
+
+Impossible to determine segment structure without schema as these are custom and may have multiple removed or added fields
+
+Known Message Structure
+MSH
+SFT()
+UAC
+NTE()
+PIDgrp()
+ORCgrp()
+ZRX
+
+
+
+
+
+
+

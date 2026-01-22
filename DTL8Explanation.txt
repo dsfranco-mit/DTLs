@@ -1,0 +1,19 @@
+The transformation converts a custom HEREN.PACS.MSG.reqExamOrder object into a customized HL7 ORM_O01 message (schema: HL7_HEREN_2.4). This transformation creates an order message trigger, which can initate, cancel, discontinue, and hold orders. Some values are mapped one-to-one between the target segment/field and the source Body properties. The transformation calls the following subtransforms to create corresponding segments in the target HL7 message:
+- HEREN.DT.Segment.MSH.reqBase2MSH  -> MSH segment
+- HEREN.DT.Segment.PID.PatInfo2PID -> PID segment
+- HEREN.PACS.DT.reqVisit2PV1CA -> PV1 segment
+- HEREN.PACS.DT.ExamOrder2ORC -> ORC segment in the first ORC group
+- HEREN.PACS.DT.ExamOrderItem2OBR -> for each OBR segment in the first ORC group (this is encompassed in a for-each loop)
+
+Additionally, the transformation manually sets some target fields to pre-defined values (such as 'ORM' for the message type, 'O01' for the message type's trigger event, 'CA' for the order control in the first ORC group). The IDs for the first five DG1 segments are set to 1, 2, 3, 4, and 5, respectively and separately (without a loop). The diagnosis description field for each of these repeating DG1 segments is set separately to different source body values. These source body values have $c(13) replaced by "\\X0D\\" and $c(10) replaced by "\\X0A\\" which converts the carriage return and line feed characters into their literal text representations. In order, the source values used in the DG1 segments diagnosis descriptions are:
+1. source.Body.OrderInfo.ClinSymp
+2. source.Body.OrderInfo.ClinDiag
+3. source.Body.OrderInfo.ExamPurpose
+4. source.Body.OrderInfo.PhysSign
+5. source.Body.OrderInfo.CheifCom
+
+Regarding the for-each loop used on the repeating OBR segments in the first ORC group, the transformation includes ObjectScript code before the for-each loop to set a variable 'iItem' equal to 1. We then set the OBR ID in each iteration of the for-each loop equal to the value of 'iItem' and finally via ObjectScript code, increment the 'iItem' value by 1 at the end of each iteration.
+
+Lastly, the target OrderEffectiveDateTime.timeofanevent in the ORC segment of the first ORC group is set to the result of a function call, ##Class(HEREN.Module.TimeFunction).Trans2HL7DT, on the source.Body.OrderInfo.SchDateTime value. This likely formats the date time for the target HL7 message.
+
+From the information presented, we cannot determine the custom HL7 message format or all of the source object properties. Additionally, this transformation depends on the HEREN.Module.TimeFunction, which is not available from this transformation export.

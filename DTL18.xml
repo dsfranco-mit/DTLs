@@ -1,0 +1,23 @@
+<transform sourceClass='HEREN.Meta.Exam.ExamMaster' targetClass='EnsLib.HL7.Segment' targetDocType='2.4:ORC' create='new' language='objectscript' >
+<assign value='"ORC"' property='target.{}' action='set' />
+<assign value='source.ExamNo' property='target.{PlacerOrderNumber.entityidentifier}' action='set' />
+<assign value='"HIS"' property='target.{PlacerOrderNumber.namespaceID}' action='set' />
+<assign value='source.PatientLocalID' property='target.{FillerOrderNumber.entityidentifier}' action='set' />
+<assign value='##class(Ens.DataTransformDTL).Lookup("PacsCategDT",source.ExamClass)' property='target.{FillerOrderNumber.namespaceID}' action='set' >
+</assign>
+<assign value='source.PerformedBy' property='target.{FillerOrderNumber.universalID}' action='set' />
+<assign value='source.Priority' property='target.{QuantityTiming(1).priority}' action='set' />
+<assign value='##class(HEREN.Module.TimeFunction).Trans2HL7DT(source.ReqDateTime)' property='target.{DateTimeofTransaction.timeofanevent}' action='set' />
+<assign value='source.ReqPhysician' property='target.{OrderingProvider(1).familyname.surname}' action='set' />
+<assign value='source.ReqPhysicianID' property='target.{OrderingProvider(1).IDnumberST}' action='set' />
+<assign value='source.ReqDeptName' property='target.{EnterersLocation.pointofcare}' action='set' />
+<assign value='source.ClinicalTrialNo' property='target.{OrderControlCodeReason.identifierST}' action='set' />
+<assign value='source.ClinicalTrialName' property='target.{OrderControlCodeReason.text}' action='set' />
+<assign value='source.ReqDeptNo' property='target.{EnteringOrganization.identifierST}' action='set' />
+<assign value='source.ReqDeptName' property='target.{EnteringOrganization.text}' action='set' />
+<assign value='##class(HEREN.Module.TimeFunction).Trans2HL7DT(source.SchTime)' property='target.{OrderEffectiveDateTime.timeofanevent}' action='set' />
+<assign value='$case(source.ReportType,"2":"1","4":"1",:"")' property='target.{QuantityTiming(1).duration}' action='set' />
+<assign value='source.DocPhoneNum' property='target.{CallBackPhoneNumber(1).phonenumber1}' action='set' />
+<assign value='source.TransfeMethod' property='target.{EnteringDevice.identifierST}' action='set' />
+<assign value='source.TransfeMethodName' property='target.{EnteringDevice.text}' action='set' />
+</transform>

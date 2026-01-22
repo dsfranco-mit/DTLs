@@ -1,0 +1,26 @@
+<transform sourceClass='HEREN.Meta.Pat.PatVisitInfo' targetClass='EnsLib.HL7.Segment' targetDocType='2.4:PV1' create='new' language='objectscript' >
+<assign value='"1"' property='target.{SetIDPV1}' action='set' />
+<assign value='source.PatientClass' property='target.{PatientClass}' action='set' />
+<assign value='source.PatWardName' property='target.{AssignedPatientLocation.room}' action='set' />
+<assign value='source.PatDeptName' property='target.{AssignedPatientLocation.pointofcare}' action='set' />
+<assign value='source.PatBedNo' property='target.{AssignedPatientLocation.bed}' action='set' />
+<assign value='source.PatWardCode' property='target.{AssignedPatientLocation.locationstatus}' action='set' />
+<assign value='source.PatRoomNo' property='target.{AssignedPatientLocation.building}' action='set' />
+<assign value='source.BedLabel' property='target.{AssignedPatientLocation.floor}' action='set' />
+<assign value='source.AdmissionType' property='target.{AdmissionType}' action='set' />
+<assign value='source.AttendingDoctorName' property='target.{AttendingDoctor(1).IDnumberST}' action='set' />
+<assign value='source.AdmCondition' property='target.{AttendingDoctor().familyname.surname}' action='set' />
+<assign value='source.ReferringDoctorID' property='target.{ReferringDoctor().IDnumberST}' action='set' />
+<assign value='source.ReferringDoctorName' property='target.{ReferringDoctor(1).familyname.surname}' action='set' />
+<assign value='source.PrepareInpIndicator' property='target.{PreadmitTestIndicator}' action='set' />
+<assign value='source.AdmitSource' property='target.{AdmitSource}' action='set' />
+<assign value='source.VIPIndicator' property='target.{VIPIndicator}' action='set' />
+<assign value='source.AdmittingDoctorID' property='target.{AdmittingDoctor().IDnumberST}' action='set' />
+<assign value='source.AdmittingDoctorName' property='target.{AdmittingDoctor(1).familyname.surname}' action='set' />
+<assign value='source.ChargeType' property='target.{PatientType}' action='set' />
+<assign value='source.VisitNumber' property='target.{VisitNumber.ID}' action='set' />
+<assign value='source.FeverIndicator' property='target.{InterestCode}' action='set' />
+<assign value='source.DischargeDisposition' property='target.{DischargeDisposition}' action='set' />
+<assign value='source.AdmitDateTime' property='target.{AdmitDateTime.timeofanevent}' action='set' />
+<assign value='source.PatDeptCode' property='target.{AssignedPatientLocation.facilityHD}' action='set' />
+</transform>
